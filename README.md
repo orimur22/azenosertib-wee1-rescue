@@ -25,5 +25,10 @@ We designed **8 surgical analogs** preserving the **2-aminopyrazolo[3,4-d]pyrimi
 | 2 | `AZ-01_Et_PipC` | `N-Et` + C-linked piperidine | 513.65 | 0.4004 | 3.72 | 1 | 0.463 | 2.22 | **Clean** |
 | 3 | **`AZ-08_Et_MorphAza`** | `N-Et` + morpholino-pyridine | 502.58 | 0.4093 | 3.77 | 1 | **0.489** | 2.45 | **Clean** |
 
-## 4. Conclusion & Next Experimental Gate
-**`AZ-06_Me_PipC`** eliminates both structural alerts (`PAINS` + `Brenk`), resolves the Lipinski `MW > 500` violation (`499.62 Da`, `0` violations), improves `QED` (`0.354` $\rightarrow$ `0.433`), and preserves steric-clash-free WEE1 `CYS 379` hinge geometry (`2.24 Å`) in `PDB: 5V5Y`. All findings are *in silico* hypotheses awaiting biochemical WEE1 $IC_{50}$ and HLM GSH-trapping validation.
+## 4. Synthesis Feasibility (`AZ-06_Me_PipC`)
+- Mapped to a concise 3-step convergent `Cu-arylation → mCPBA oxidation → SNAr` route using commercial **`4-(1-methylpiperidin-4-yl)aniline`** (`PubChem CID 21959529`) ([az06_synthesis_plan.md](04_validation_and_showcase/az06_synthesis_plan.md)).
+
+## 5. Conclusion & Next Steps
+**`AZ-06_Me_PipC`** eliminates both structural alerts (`PAINS` + `Brenk`), resolves the Lipinski `MW > 500` violation (`499.62 Da`, `0` violations), improves `QED` (`0.354` $\rightarrow$ `0.433`), and preserves steric-clash-free WEE1 `CYS 379` hinge geometry (`2.24 Å`) in `PDB: 5V5Y`.
+
+*(Note: The public `google/cellgemma` Hugging Face Space returned incomplete SSE streams during this session, so CellGemma A549/K562 transcriptomic profiling is queued as an immediate computational follow-up alongside biochemical WEE1 $IC_{50}$ and HLM GSH-trapping validation.)*
