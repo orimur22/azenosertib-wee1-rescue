@@ -1,0 +1,6 @@
+ID,AZD1775_3D_Shape_Sim,Min_Protein_Dist_A,Hinge_Dist_CYS379_A,Gatekeeper_Dist_ASN376_A,CatLys_Dist_LYS328_A,Steric_Clash_Free
+Parent_Azenosertib,0.42,2.15,2.23,2.54,5.43,True
+AZ-06_Me_PipC,0.455,2.24,2.24,3.36,4.45,True
+AZ-03_Me_AzaPip,0.443,2.28,2.28,3.03,4.66,True
+AZ-08_Et_MorphAza,0.489,2.42,2.45,5.5,7.27,True
+AZ-01_Et_PipC,0.463,2.22,2.22,5.77,6.84,True

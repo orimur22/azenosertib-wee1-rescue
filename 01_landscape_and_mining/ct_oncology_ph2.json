@@ -1,0 +1,2069 @@
+{
+  "studies": [
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04009681",
+          "briefTitle": "A Study Evaluating Safety and Therapeutic Activity of THOR-707 in Adult Subjects With Advanced or Metastatic Solid Tumors (THOR-707-101)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The study was terminated as per Sponsor decision. The decision was not related to any safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-12-01"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Metastasis"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "THOR-707"
+            },
+            {
+              "type": "DRUG",
+              "name": "Checkpoint inhibitor"
+            },
+            {
+              "type": "DRUG",
+              "name": "anti-EGFR antibody"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05615623",
+          "briefTitle": "Blood Brain Barrier (BBB) Disruption Using Exablate Focused Ultrasound With Doxorubicin for Treatment of Pediatric DIPG"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Investigator noted patient/parent disinterest due to Doxorubicin and had interest in running a different study with the same device/procedure but with a different drug with a better safety/efficacy profile for DIPG tumors.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-27"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Brain Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DEVICE",
+              "name": "Exablate"
+            },
+            {
+              "type": "DRUG",
+              "name": "Doxorubicin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05445843",
+          "briefTitle": "Study of Efficacy and Safety of JDQ443 Single-agent as First-line Treatment for Patients With Locally Advanced or Metastatic KRAS G12C- Mutated Non-small Cell Lung Cancer With a PD-L1 Expression < 1% or a PD-L1 Expression \u2265 1% and an STK11 Co-mutation."
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The study was terminated after meeting predefined futility criteria at a pre-planned interim analysis. The decision was not based on safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-27"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Locally Advanced or Metastatic KRAS G12C-mutated NSCLC With a PD-L1 Expression <1% or a PD-L1 Expression \u2265 1% and an STK11 Co-mutation"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "JDQ443"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05630209",
+          "briefTitle": "Blood Brain Barrier (BBB) Disruption Using Exablate Focused Ultrasound With Doxorubicin for Treatment of Pediatric Diffuse Intrinsic Pontine Gliomas (DIPG)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Investigators noted patient/parent disinterest due to Doxorubicin and had interest in running a different study with the same device/procedure but with a different drug with a better safety/efficacy profile for DIPG tumors.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-27"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Brain Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DEVICE",
+              "name": "Exablate"
+            },
+            {
+              "type": "DRUG",
+              "name": "Doxorubicin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03758417",
+          "briefTitle": "A Study of LCAR-B38M CAR-T Cells, a Chimeric Antigen Receptor T-cell (CAR-T) Therapy Directed Against B-cell Maturation Antigen (BCMA) in Chinese Participants With Relapsed or Refractory Multiple Myeloma"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The study was terminated early due to a strategic realignment of the sponsor's business plan, not related to safety, efficacy, or data integrity concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-24"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Multiple Myeloma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "LCAR-B38M CAR-T Cell"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT02227251",
+          "briefTitle": "Selinexor (KPT-330) in Patients With Relapsed/Refractory Diffuse Large B-Cell Lymphoma (DLBCL)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Terminated in alignment with FDA agreement to withdraw accelerated approval of DLBCL indication. This withdrawal is not due to safety concerns with the DLBCL indication and does not affect the regulatory approval of any other indications for XPOVIO.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-19"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Diffuse Large B-cell Lymphoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Selinexor"
+            },
+            {
+              "type": "DRUG",
+              "name": "Selinexor"
+            },
+            {
+              "type": "DRUG",
+              "name": "Selinexor"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04910022",
+          "briefTitle": "Ph I/II Study of NMS-03305293+TMZ in Adult Patients With Recurrent Glioblastoma"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Per the protocol, the sponsor reserves the right to discontinue the trial for valid scientific or administrative reasons. The discontinuation of the study is not related to safety issues.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-17"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Glioblastoma",
+            "Diffuse Glioma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "NMS-03305293"
+            },
+            {
+              "type": "DRUG",
+              "name": "Temozolomide"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04952753",
+          "briefTitle": "Study of NIS793 and Other Novel Investigational Combinations With SOC Anti-cancer Therapy for the 2L Treatment of mCRC"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The study was terminated early due to the halt of NIS793 treatment and urgent safety measures issued in July and August 2023, respectively, as continued evaluation of Standard of Care alone will not support the trial's purpose.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-16"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Metastatic Colorectal Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "NIS793"
+            },
+            {
+              "type": "DRUG",
+              "name": "Bevacizumab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Modified FOLFOX6"
+            },
+            {
+              "type": "DRUG",
+              "name": "FOLFIRI"
+            },
+            {
+              "type": "DRUG",
+              "name": "Tislelizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05194735",
+          "briefTitle": "Phase I/II Study of Autologous T Cells to Express T-Cell Receptors (TCRs) in Subjects With Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Sponsor halted enrollment on 14 Aug 2023 for business reasons after a Board review of funding needs and permanently discontinued TCR-T cell manufacturing. The study was not stopped for safety reasons.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-11-09"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Gynecologic Cancer",
+            "Colorectal Cancer",
+            "Pancreatic Cancer",
+            "Non-small Cell Lung Cancer",
+            "Cholangiocarcinoma",
+            "Ovarian Cancer",
+            "Endometrial Cancer",
+            "Ovarian Carcinoma",
+            "Ovary Neoplasm",
+            "Squamous Cell Lung Cancer",
+            "Adenocarcinoma of Lung",
+            "Adenosquamous Cell Lung Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Neoantigen specific TCR-T cell drug product"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Aldesleukin (IL-2)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05573555",
+          "briefTitle": "TACTIVE-U: A Study to Learn About the Study Medicine (Vepdegestrant) When Given With Other Medicines in People With Advanced or Metastatic Breast Cancer (Sub-Study B)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Enrollment was permanently closed for strategic business reasons after 20 participants enrolled in Ph 1b. The decision was not related to safety, efficacy, benefit-risk, or participant welfare. The planned Ph 2 and DDI components were not initiated.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-27"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Breast Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "ARV-471"
+            },
+            {
+              "type": "DRUG",
+              "name": "Ribociclib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06125522",
+          "briefTitle": "TACTIVE-U: A Study to Learn About the Study Medicine (Vepdegestrant) When Given With Other Medicines in People With Advanced or Metastatic Breast Cancer. (Sub-Study C)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Enrollment was permanently closed for strategic business reasons after 11 participants enrolled in Ph1b. The decision was not related to safety, efficacy, benefit-risk, or participant welfare. The planned Ph2 and DDI components were not initiated.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-27"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Breast Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "vepdegestrant"
+            },
+            {
+              "type": "DRUG",
+              "name": "Samuraciclib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06015659",
+          "briefTitle": "ZN-c3 + Gemcitabine in Pancreatic Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Study stopped early due to reaching the minimum number of DLTs required for halting the study due to toxicity.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-27"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Pancreatic Adenocarcinoma",
+            "Pancreatic Cancer",
+            "Pancreatic Ductal Adenocarcinoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Zentalis"
+            },
+            {
+              "type": "DRUG",
+              "name": "Gemzar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04868877",
+          "briefTitle": "Phase 1/2 Study Evaluating MCLA-129, a Human Anti-EGFR, Anti-c-MET Bispecific Antibody, in Advanced NSCLC and Other Solid Tumors, Alone and in Combination"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The Sponsor terminated the trial early for strategic business reasons. This isn't related to any safety/efficacy/clinical activity/benefit-risk concern with petosemtamab. Ongoing participants will have access to treatment outside of this trial.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-26"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Non-Small Cell Lung Cancer Metastatic",
+            "Gastric Cancer",
+            "Esophageal Squamous Cell Carcinoma",
+            "Head and Neck Squamous Cell Carcinoma",
+            "Colorectal Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "MCLA-129"
+            },
+            {
+              "type": "DRUG",
+              "name": "Osimertinib"
+            },
+            {
+              "type": "DRUG",
+              "name": "Chemotherapy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05660967",
+          "briefTitle": "Subcutaneous Epcoritamab With or Without Lenalidomide as First Line Therapy for Diffuse Large B-Cell Lymphoma"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The study was terminated because sufficient data had been collected to meet the objectives of the development program. No new or unexpected safety findings were identified, and the decision to terminate was not related to participant safety.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-23"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Diffuse Large B-Cell Lymphoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Epcoritamab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Lenalidomide"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05358249",
+          "briefTitle": "Platform Study of JDQ443 in Combinations in Patients With Advanced Solid Tumors Harboring the KRAS G12C Mutation"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Business reasons and not based on any safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-21"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "KRAS G12C Mutant Solid Tumors",
+            "Carcinoma, Non-Small Cell Lung",
+            "Carcinoma, Non-Small-Cell Lung",
+            "Non-Small Cell Lung Cancer",
+            "Non-Small Cell Lung Carcinoma",
+            "Nonsmall Cell Lung Cancer",
+            "Colorectal Cancer",
+            "Colorectal Carcinoma",
+            "Colorectal Neoplasms",
+            "Colorectal Tumors",
+            "Neoplasms, Colorectal"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "JDQ443"
+            },
+            {
+              "type": "DRUG",
+              "name": "trametinib"
+            },
+            {
+              "type": "DRUG",
+              "name": "Ribociclib"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "cetuximab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05879822",
+          "briefTitle": "A Study to Evaluate INCB099280 in Participants With Select Solid Tumors Who Are Immune Checkpoint Inhibitor Naive"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "This was a strategic business decision. There were no safety concerns contributing to this decision.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-20"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "INCB099280"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05888844",
+          "briefTitle": "A Study to Evaluate INCB099280 in Participants With Advanced Cutaneous Squamous Cell Carcinoma"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "This was a strategic business decision. There were no safety concerns contributing to this decision.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-20"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Cutaneous Squamous Cell Carcinoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "INCB099280"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05589597",
+          "briefTitle": "EO4010 in Previously Treated Metastatic Colorectal Carcinoma"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Sponsor decision to stop recruitment in context of overall EO4010 development goals. Stop of recruitment was not related to any safety concern, with the safety profile of EO4010 being benign",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-19"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Colorectal Cancer Metastatic"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "EO4010"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06508489",
+          "briefTitle": "A Study to Investigate Natural Killer Cell Engager (SAR443579) With Different Agents in Participants With Hematological Malignancies"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Early discontinuation based on strategic sponsor decision not driven by any safety concerns",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-19"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Acute Myeloid Leukemia"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "SAR443579"
+            },
+            {
+              "type": "DRUG",
+              "name": "venetoclax"
+            },
+            {
+              "type": "DRUG",
+              "name": "azacitidine"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03854032",
+          "briefTitle": "Nivolumab and BMS986205 in Treating Patients With Stage II-IV Squamous Cell Cancer of the Head and Neck"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Study was terminated early due to toxicity concerns by the Sponsor.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-19"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Lip",
+            "Oral Cavity Squamous Cell Carcinoma",
+            "Pharynx",
+            "Larynx",
+            "Squamous Cell Carcinoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Nivolumab"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "IDO1 Inhibitor BMS-986205"
+            },
+            {
+              "type": "PROCEDURE",
+              "name": "Therapeutic Conventional Surgery"
+            },
+            {
+              "type": "OTHER",
+              "name": "Questionnaire Administration"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05421013",
+          "briefTitle": "Study to Evaluate Safety, Efficacy of Intralesional Injection of STP705 in Adults With Facial isSCC"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The Sponsor terminated the study at the conclusion of Cohort A. Cohort B and Cohort C were not initiated. The Sponsor terminated the study before reaching the planned 30 subjects for corporate strategic reasons not related to safety.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-07"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Facial isSCC"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "STP705"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT00421213",
+          "briefTitle": "Phase II Study of ZIO-101 in Advanced Blood and Bone Marrow Cancers"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Sponsor stopped enrollment at 50 of 70 planned patients because an activity signal had been observed in lymphoma and further enrollment would not add significantly to interpretation of efficacy or safety.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-10-01"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Hematologic Neoplasms",
+            "Bone Marrow Neoplasms",
+            "Non-Hodgkin's Lymphoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Darinaparsin"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06984328",
+          "briefTitle": "Study of the Effectiveness and Safety of Acasunlimab Alone and With Pembrolizumab to Treat Advanced Melanoma of the Skin That Has Returned After Treatment With an Approved Checkpoint Inhibitor Therapy (ABBIL1TY MELANOMA-07)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Genmab has decided to discontinue further clinical development of acasunlimab following strategic portfolio prioritization. The decision was not related to safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-30"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Cutaneous Melanoma",
+            "Relapsed/Refractory, Locally Advanced Unresectable Melanoma (Stage IIIB, IIIC, or IIID)",
+            "Metastatic Cutaneous Melanoma (Stage IV)"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Acasunlimab"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Pembrolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04717375",
+          "briefTitle": "Study of SAR444881 Administered Alone and in Combination With Other Therapeutics in Participants With Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Early discontinuation based on strategic sponsor decision not driven by any safety concerns",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-29"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Cancer",
+            "Neoplasm"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "SAR444881"
+            },
+            {
+              "type": "DRUG",
+              "name": "Pembrolizumab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Cetuximab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Carboplatin"
+            },
+            {
+              "type": "DRUG",
+              "name": "Pemetrexed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05886491",
+          "briefTitle": "A Study of GDX012 in Adults With Relapsed or Refractory Acute Myeloid Leukemia"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Sponsor decision (No safety concern)",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-25"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Leukemia"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "GDX012"
+            },
+            {
+              "type": "DRUG",
+              "name": "Chemotherapy Agents"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03108495",
+          "briefTitle": "Study of LN-145, Autologous Tumor Infiltrating Lymphocytes in the Treatment of Patients With Cervical Carcinoma"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "After reviewing available safety and efficacy data to date, Iovance concluded the study reached the required number of events for evaluation of study endpoints.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-25"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Cervical Carcinoma"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "LN-145"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "LN-145 + pembrolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05117242",
+          "briefTitle": "Safety and Efficacy Study of GEN1046 as a Single Agent or in Combination With Pembrolizumab for Treatment of Recurrent (Non-small Cell) Lung Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Genmab has decided to discontinue further clinical development of acasunlimab following strategic portfolio prioritization. The decision was not related to safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-21"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Non Small Cell Lung Cancer Metastatic"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Acasunlimab"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Pembrolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04601584",
+          "briefTitle": "GNR-084 Safety and Pharmacological Characteristics in Refractory or Relapse B-cell Precursor ALL"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The sponsor discontinued the development of the drug for reasons other than safety.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-21"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "B-precursor Acute Lymphoblastic Leukemia",
+            "ALL",
+            "GNR-084"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Cohort 1, GNR-084"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Cohort 2, GNR-084"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Cohort 3, GNR-084"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Cohort 4, GNR-084"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Cohort 5, GNR-084"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Cohort 6, GNR-084"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03917381",
+          "briefTitle": "GEN1046 Safety Trial in Patients With Malignant Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Genmab has decided to discontinue further clinical development of acasunlimab following strategic portfolio prioritization. The decision was not related to safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-09"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Acasunlimab"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Acasunlimab in combination with docetaxel (in a single expansion cohort)"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Acasunlimab in combination with pembrolizumab (in a separate expansion cohort)"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "Acasunlimab in combination with pembrolizumab and standard chemotherapy (in separate expansion cohorts)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05167409",
+          "briefTitle": "Study of Evorpacept (ALX148) With Cetuximab and Pembrolizumab for Refractory Microsatellite Stable Metastatic Colorectal Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Accrual was terminated due to safety concerns",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-03"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Microsatellite Stable Metastatic Colorectal Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Evorpacept (ALX148)"
+            },
+            {
+              "type": "DRUG",
+              "name": "Cetuximab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Pembrolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06873789",
+          "briefTitle": "A Study to Evaluate INCB177054 in Participants With Select Advanced or Metastatic Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "This was a strategic business decision. There were no safety concerns contributing to this decision.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-09-02"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumors",
+            "Advanced Solid Tumors",
+            "Metastatic Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "INCB177054"
+            },
+            {
+              "type": "DRUG",
+              "name": "Retifanlimab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04631601",
+          "briefTitle": "Safety and Efficacy of Therapies for Metastatic Castration-resistant Prostate Cancer (mCRPC)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Amgen made a business decision to discontinue all AMG 160 clinical trials. This decision is not related to safety.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-08-26"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Metastatic Castration-resistant Prostate Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Acapatamab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Enzalutamide"
+            },
+            {
+              "type": "DRUG",
+              "name": "Abiraterone"
+            },
+            {
+              "type": "DRUG",
+              "name": "AMG 404"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05580770",
+          "briefTitle": "Mirdametinib + BGB-3245 in Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Lack of tolerability of BGB-3245 (Brimarafenib) when given in combination with Mirdametinib",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-08-20"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Mirdametinib 2mg"
+            },
+            {
+              "type": "DRUG",
+              "name": "BGB-3245 5mg"
+            },
+            {
+              "type": "DRUG",
+              "name": "Mirdametinib 3mg"
+            },
+            {
+              "type": "DRUG",
+              "name": "Mirdametinib 4mg"
+            },
+            {
+              "type": "DRUG",
+              "name": "BGB-3245 10mg"
+            },
+            {
+              "type": "DRUG",
+              "name": "BGB-3245 20mg"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05130866",
+          "briefTitle": "Efficacy and Safety of REC-2282 in Patients With Progressive Neurofibromatosis Type 2 (NF2) Mutated Meningiomas"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Study was terminated due to sponsor decision. This decision was not related to safety concerns with REC-2282.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-08-17"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Neurofibromatosis Type 2"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2",
+            "PHASE3"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "REC-2282"
+            },
+            {
+              "type": "DRUG",
+              "name": "Placebo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT07173101",
+          "briefTitle": "Clinical Investigation of the Effects of Semiconductor Embedded Therapeutic Garments on Cancer-related Cognitive Impairment in Breast and Gynecological Cancer Patients"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Safety Review",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-08-17"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Breast Cancer",
+            "Gynecologic Cancer",
+            "Cancer-related Cognitive Difficulties"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DEVICE",
+              "name": "Semiconductor embedded headband"
+            },
+            {
+              "type": "DEVICE",
+              "name": "Sham Headband"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05307874",
+          "briefTitle": "Phase 1/2a Study of ICT01 Plus Low Dose SC IL-2 in Patients With Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "The study was terminated based on sponsor decision unrelated to safety or efficacy. The study met the key primary and secondary endpoints, however two patients were receiving treatment at the decision point, preventing protocol-defined completion.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-07-30"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumor, Adult"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "ICT01"
+            },
+            {
+              "type": "DRUG",
+              "name": "Proleukin Injectable Product"
+            },
+            {
+              "type": "DRUG",
+              "name": "Pembrolizumab injection"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03744715",
+          "briefTitle": "A Study to Allow Continued Dosing and/or Follow-up of Patients Who Have Had Previous Exposure to Poziotinib"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Business reasons, not related to safety.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-07-28"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "NSCLC",
+            "Breast Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Poziotinib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05826600",
+          "briefTitle": "A Study of OMX-0407 in Patients With Previously Treated Solid Tumours That Can't be Removed Surgically"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Study terminated as part of strategic considerations and not based on safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-07-24"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Solid Tumor"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "OMX-0407"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04698564",
+          "briefTitle": "Utility of Hyperpolarized 13C-pyruvate Metabolic Magnetic Resonance Imaging"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "\"Study terminated due to institutional resource constraints, including limited availability of specialized equipment and technical support. Termination was not related to participant safety, data quality, study conduct, or the investigational product",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-07-15"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Prostate Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Hyperpolarized 13C-Pyruvate"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03874858",
+          "briefTitle": "A Study of Full Treatment-free Remission in Patients With Chronic Myeloid Leukemia"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Sponsor decision: The primary endpoint of the core/TF1 was achieved, and the sample size of Extension/TFR2 was unlikely to yield meaningful results. No new safety signals were observed. For these reasons, continuing the study was not justified.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-07-13"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Chronic Myeloid Leukemia"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Nilotinib"
+            },
+            {
+              "type": "DRUG",
+              "name": "Nilotinib"
+            },
+            {
+              "type": "DRUG",
+              "name": "Asciminib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT00640978",
+          "briefTitle": "Erlotinib and RAD001 (Everolimus) in Patients With Previously Treated Advanced Pancreatic Cancer"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Significant Adverse Effects - Futility",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-07-07"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Pancreatic Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "RAD001"
+            },
+            {
+              "type": "DRUG",
+              "name": "Erlotinib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05086315",
+          "briefTitle": "First-in-human Study of SAR443579 Infusion in Male and Female Children and Adult Participants With Relapsed or Refractory Acute Myeloid Leukemia (R/R AML), B-cell Acute Lymphoblastic Leukemia (B-ALL), High Risk-myelodysplasia (HR-MDS), or Blastic Plasmacytoid Dendritic Cell Neoplasm (BPDCN)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Early discontinuation based on strategic sponsor decision not driven by any safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-07-06"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Acute Lymphocytic Leukaemia",
+            "Acute Myeloid Leukaemia Refractory",
+            "Myelodysplastic Syndromes",
+            "Blastic Plasmacytoid Dendritic Cell Neoplasia"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "SAR443579"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05785715",
+          "briefTitle": "Study to Evaluate the Clinical Activity and Safety of Oral NX-13 in Moderate to Severe Ulcerative Colitis"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Sponsor Decision\\_Not Safety Related",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-15"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Ulcerative Colitis"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "NX-13 250mg"
+            },
+            {
+              "type": "DRUG",
+              "name": "NX-13 750mg"
+            },
+            {
+              "type": "DRUG",
+              "name": "NX-13 Placebo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03318939",
+          "briefTitle": "Phase 2 Study of Poziotinib in Participants With NSCLC Having EGFR or HER2 Exon 20 Insertion Mutation"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Strategic business decision (unrelated to safety)",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-12"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "NSCLC"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Poziotinib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT04984811",
+          "briefTitle": "NT-I7 in Combination With Atezolizumab in Previously Untreated, PD-L1-expressing, Locally Advanced or Metastatic NSCLC"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "sponsor decision (not for safety)",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-11"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Carcinoma, Non-Small-Cell Lung",
+            "Non-Small Cell Lung Cancer",
+            "Non-Small Cell Lung Carcinoma",
+            "Nonsmall Cell Lung Cancer",
+            "Non Small Cell Lung Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "efineptakin alfa"
+            },
+            {
+              "type": "DRUG",
+              "name": "Atezolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03866109",
+          "briefTitle": "A Study Evaluating Temferon in Patients With Glioblastoma & Unmethylated MGMT"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "LVLP (pt GBM-01034) took place on 27may2026. The 2 remaining slots allocated by the protocol for the additional cohort to generate safety data prior to study Part B will not be filled. No safety concerns. Benefit-risk profile unchanged.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-11"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Glioblastoma Multiforme"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "Temferon"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT05949632",
+          "briefTitle": "A Study of INCB099280 in Combination With Axitinib in Adults With Advanced Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "This was a strategic business decision. There were no safety concerns contributing to this decision.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-04"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Advanced Solid Tumors"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE1",
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DRUG",
+              "name": "INCB099280"
+            },
+            {
+              "type": "DRUG",
+              "name": "axitinib"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT06558799",
+          "briefTitle": "LUNAR-4: Effect of Tumor Treating Fields (TTFields) (150 kHz) Concurrent With Pembrolizumab for Treatment of Metastatic Non-small Cell Lung Cancer (NSCLC)"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "EF-50/LUNAR-4 was terminated because available real-world data are expected to enable Novocure to achieve the study objectives without an interventional clinical study. Termination was not due to safety concerns.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-06-01"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Non-Small Cell Lung Cancer (NSCLC)"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "DEVICE",
+              "name": "NovoTTF-200T"
+            },
+            {
+              "type": "DRUG",
+              "name": "Pembrolizumab"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03645928",
+          "briefTitle": "Study of Autologous Tumor Infiltrating Lymphocytes in Patients With Solid Tumors"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "After reviewing the available safety and efficacy data to date, Iovance concluded that the study reached the required number of events for evaluation of study endpoints.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-05-15"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Metastatic Melanoma",
+            "Squamous Cell Carcinoma of the Head and Neck",
+            "Non-small Cell Lung Cancer"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "BIOLOGICAL",
+              "name": "Lifileucel"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "LN-145"
+            },
+            {
+              "type": "DRUG",
+              "name": "Pembrolizumab"
+            },
+            {
+              "type": "BIOLOGICAL",
+              "name": "LN-145-S1"
+            },
+            {
+              "type": "DRUG",
+              "name": "Ipilimumab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Nivolumab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Nivolumab-relatlimab"
+            },
+            {
+              "type": "DRUG",
+              "name": "Cisplatin"
+            },
+            {
+              "type": "DRUG",
+              "name": "Carboplatin"
+            },
+            {
+              "type": "DRUG",
+              "name": "Paclitaxel"
+            },
+            {
+              "type": "DRUG",
+              "name": "Nab paclitaxel"
+            },
+            {
+              "type": "DRUG",
+              "name": "Pemetrexed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "protocolSection": {
+        "identificationModule": {
+          "nctId": "NCT03246906",
+          "briefTitle": "Comparison of Triple GVHD Prophylaxis Regimens for Nonmyeloablative or Reduced Intensity Conditioning Unrelated Mobilized Blood Cell Transplantation"
+        },
+        "statusModule": {
+          "overallStatus": "TERMINATED",
+          "whyStopped": "Study was terminated prior to enrolling protocol target accrual goal due to declining accrual and Data Safety Monitoring Board recommendations.",
+          "lastUpdatePostDateStruct": {
+            "date": "2026-05-14"
+          }
+        },
+        "conditionsModule": {
+          "conditions": [
+            "Acute Lymphoblastic Leukemia",
+            "Acute Myeloid Leukemia",
+            "Aggressive Non-Hodgkin Lymphoma",
+            "Chronic Lymphocytic Leukemia",
+            "Diffuse Large B-Cell Lymphoma",
+            "Mantle Cell Lymphoma",
+            "Myelodysplastic Syndrome",
+            "Myelodysplastic/Myeloproliferative Neoplasm",
+            "Prolymphocytic Leukemia",
+            "Recurrent Chronic Lymphocytic Leukemia",
+            "Recurrent Chronic Myelogenous Leukemia, BCR-ABL1 Positive",
+            "Recurrent Hodgkin Lymphoma",
+            "Recurrent Plasma Cell Myeloma",
+            "Recurrent Small Lymphocytic Lymphoma",
+            "Recurrent Waldenstrom Macroglobulinemia",
+            "Hematologic and Lymphocytic Disorder",
+            "Blastic Plasmacytoid Dendritic Cell Neoplasm"
+          ]
+        },
+        "designModule": {
+          "phases": [
+            "PHASE2"
+          ]
+        },
+        "armsInterventionsModule": {
+          "interventions": [
+            {
+              "type": "PROCEDURE",
+              "name": "Allogeneic Hematopoietic Stem Cell Transplantation"
+            },
+            {
+              "type": "DRUG",
+              "name": "Cyclophosphamide"
+            },
+            {
+              "type": "DRUG",
+              "name": "Cyclosporine"
+            },
+            {
+              "type": "DRUG",
+              "name": "Mycophenolate Mofetil"
+            },
+            {
+              "type": "DRUG",
+              "name": "Sirolimus"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "nextPageToken": "ZVNj7o2Elu8o3lp9CcCtpqbumpOQJJxuYvat2_UclD6SuP08FCfCF_LR8dRK3Q"
+}

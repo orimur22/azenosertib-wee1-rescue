@@ -1,0 +1,10 @@
+ID,SMILES,Design_Rationale
+Parent_Azenosertib,C=CCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)cc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,Parent Phase 2 WEE1 inhibitor (PAINS anil_di_alk_A + Brenk isolated_alkene + MW>500)
+AZ-01_Et_PipC,CCn1c(=O)c2cnc(Nc3ccc(C4CCN(C)CC4)cc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-ethyl removes isolated_alkene; C-linked piperidine removes aniline N
+AZ-02_Et_AzaPip,CCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-ethyl + aza-pyridine deactivates p-aminoaniline
+AZ-03_Me_AzaPip,Cn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-methyl + aza-pyridine (drops MW <= 500 and clears both alerts)
+AZ-04_Et_FluoroPip,CCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)c(F)c3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-ethyl + ortho-fluoro electronic deactivation
+AZ-05_cPr_AzaPip,O=c1c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n(-c2ccc3c(n2)[C@@](O)(CC)CC3)n1C1CC1,N-cyclopropyl steric/electronic alkene replacement + aza-pyridine
+AZ-06_Me_PipC,Cn1c(=O)c2cnc(Nc3ccc(C4CCN(C)CC4)cc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-methyl + C-linked piperidine (MW <= 500 + no aniline N)
+AZ-07_FET_AzaPip,FCCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-2-fluoroethyl metabolic block + aza-pyridine
+AZ-08_Et_MorphAza,CCn1c(=O)c2cnc(Nc3ccc(N4CCOCC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-ethyl + morpholino-pyridine (clears alerts + reduces basicity)

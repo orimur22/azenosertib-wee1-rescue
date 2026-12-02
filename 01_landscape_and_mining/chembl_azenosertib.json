@@ -1,0 +1,111 @@
+{
+  "molecules": [
+    {
+      "atc_classifications": [],
+      "availability_type": null,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 0,
+      "chirality": 1,
+      "cross_references": [
+        {
+          "xref_id": "127",
+          "xref_name": "AZENOSERTIB",
+          "xref_src": "INN"
+        }
+      ],
+      "dosed_ingredient": false,
+      "first_approval": null,
+      "first_in_class": 0,
+      "helm_notation": null,
+      "inorganic_flag": 0,
+      "max_phase": "2.0",
+      "molecule_chembl_id": "CHEMBL5095036",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL5095036",
+        "molecule_chembl_id": "CHEMBL5095036",
+        "parent_chembl_id": "CHEMBL5095036"
+      },
+      "molecule_properties": {
+        "alogp": "3.20",
+        "aromatic_rings": 4,
+        "full_molformula": "C29H34N8O2",
+        "full_mwt": "526.65",
+        "hba": 10,
+        "hbd": 2,
+        "heavy_atoms": 39,
+        "mw_freebase": "526.65",
+        "np_likeness_score": "-0.92",
+        "num_ro5_violations": 1,
+        "psa": "104.34",
+        "qed_weighted": "0.35",
+        "ro3_pass": "N",
+        "rtb": 7
+      },
+      "molecule_structures": {
+        "canonical_smiles": "C=CCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)cc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2",
+        "molfile": "\n     RDKit          2D\n\n 39 44  0  0  0  0  0  0  0  0999 V2000\n   -4.4767    0.3363    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2972    0.2500    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.4687   -0.5569    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.7542   -0.9694    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.1412   -0.4174    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.9918    1.0037    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1713    0.9175    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.8357    0.1638    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.3207   -0.5036    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.1033    0.4258    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.3877    1.0700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.1432    1.4016    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6864    1.5850    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2739    2.8545    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9413    2.3695    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8614    1.5850    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6064    2.3695    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.3093    0.9718    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5024    1.1433    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.2474    1.9280    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7995    2.5411    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.0497    0.5302    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8567    0.7017    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.1116    1.4864    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.4087    0.0886    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2157    0.2601    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4706    1.0447    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9186    1.6579    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5325    2.0009    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2776    1.2163    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8296    0.6032    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6366    0.7747    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8915    1.5593    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.3395    2.1724    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2739    3.6795    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.7259    2.6245    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8975    3.4314    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.6821    3.6864    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6985    1.7308    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  4  5  1  0\n  6  7  1  0\n  7  8  2  0\n  8  9  1  0\n  1  6  2  0\n  5  9  2  0\n  5  1  1  0\n  2 10  1  1\n  2 11  1  0\n 11 12  1  0\n  7 13  1  0\n 14 15  1  0\n 14 17  1  0\n 15 13  1  0\n 13 16  1  0\n 18 19  1  0\n 19 20  2  0\n 20 21  1  0\n 16 18  2  0\n 17 21  2  0\n 17 16  1  0\n 22 23  1  0\n 23 24  2  0\n 19 22  1  0\n 25 26  2  0\n 26 27  1  0\n 27 28  2  0\n 23 25  1  0\n 24 28  1  0\n 29 30  1  0\n 27 30  1  0\n 31 32  1  0\n 32 33  1  0\n 33 34  1  0\n 29 34  1  0\n 30 31  1  0\n 14 35  2  0\n 15 36  1  0\n 36 37  1  0\n 37 38  2  0\n 33 39  1  0\nM  END\n> <chembl_id>\nCHEMBL5095036\n\n> <chembl_pref_name>\nAZENOSERTIB",
+        "standard_inchi": "InChI=1S/C29H34N8O2/c1-4-14-36-27(38)23-19-30-28(31-21-7-9-22(10-8-21)35-17-15-34(3)16-18-35)33-26(23)37(36)24-11-6-20-12-13-29(39,5-2)25(20)32-24/h4,6-11,19,39H,1,5,12-18H2,2-3H3,(H,30,31,33)/t29-/m1/s1",
+        "standard_inchi_key": "OXTSYWDBUVRXFF-GDLZYMKVSA-N"
+      },
+      "molecule_synonyms": [
+        {
+          "molecule_synonym": "Azenosertib",
+          "syn_type": "INN",
+          "synonyms": "AZENOSERTIB"
+        },
+        {
+          "molecule_synonym": "Azenosertib",
+          "syn_type": "INN_FRENCH",
+          "synonyms": "AZENOSERTIB"
+        },
+        {
+          "molecule_synonym": "Azenosertib",
+          "syn_type": "INN_SPANISH",
+          "synonyms": "AZENOSERTIB"
+        },
+        {
+          "molecule_synonym": "Azenosertib",
+          "syn_type": "OTHER",
+          "synonyms": "AZENOSERTIB"
+        },
+        {
+          "molecule_synonym": "Zn-c3",
+          "syn_type": "OTHER",
+          "synonyms": "ZN-C3"
+        },
+        {
+          "molecule_synonym": "ZN-C3",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "ZN-C3"
+        }
+      ],
+      "molecule_type": "Small molecule",
+      "natural_product": 0,
+      "oral": false,
+      "orphan": 0,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": "AZENOSERTIB",
+      "prodrug": 0,
+      "score": 23.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": false,
+      "topical": false,
+      "usan_stem": "-sertib",
+      "usan_stem_definition": "serine/threonine kinase inhibitors",
+      "usan_substem": "-sertib",
+      "usan_year": null,
+      "veterinary": 0,
+      "withdrawn_flag": false
+    }
+  ],
+  "page_meta": {
+    "limit": 3,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 1
+  },
+  "_license_notice": "Data from the ChEMBL Database. Please review the licensing terms at https://www.ebi.ac.uk/chembl/"
+}

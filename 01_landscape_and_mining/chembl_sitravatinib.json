@@ -1,0 +1,216 @@
+{
+  "molecules": [
+    {
+      "atc_classifications": [
+        "L01EX26"
+      ],
+      "availability_type": null,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 0,
+      "chirality": 2,
+      "cross_references": [],
+      "dosed_ingredient": false,
+      "first_approval": null,
+      "first_in_class": 0,
+      "helm_notation": null,
+      "inorganic_flag": 0,
+      "max_phase": "3.0",
+      "molecule_chembl_id": "CHEMBL3989926",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL3989926",
+        "molecule_chembl_id": "CHEMBL3989926",
+        "parent_chembl_id": "CHEMBL3989926"
+      },
+      "molecule_properties": {
+        "alogp": "6.52",
+        "aromatic_rings": 5,
+        "full_molformula": "C33H29F2N5O4S",
+        "full_mwt": "629.69",
+        "hba": 8,
+        "hbd": 3,
+        "heavy_atoms": 45,
+        "mw_freebase": "629.69",
+        "np_likeness_score": "-1.36",
+        "num_ro5_violations": 2,
+        "psa": "114.47",
+        "qed_weighted": "0.11",
+        "ro3_pass": "N",
+        "rtb": 12
+      },
+      "molecule_structures": {
+        "canonical_smiles": "COCCNCc1ccc(-c2cc3nccc(Oc4ccc(NC(=O)C5(C(=O)Nc6ccc(F)cc6)CC5)cc4F)c3s2)nc1",
+        "molfile": "\n     RDKit          2D\n\n 45 50  0  0  0  0  0  0  0  0999 V2000\n   -4.0676    2.6376    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.7856    2.2314    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.7928    1.4064    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.0820    0.9876    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.3639    1.3939    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.3567    2.2189    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.4886    0.9631    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6387    2.6251    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9278    2.2064    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9350    1.3814    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2320    2.6497    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5176    2.2372    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6445    3.3642    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8195    3.3642    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5176    1.4122    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1969    0.9997    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9114    1.4122    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1969    0.1747    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9114   -0.2378    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6258    0.1747    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6258    0.9997    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2306   -1.0950    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5161   -1.5076    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5161   -2.3326    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2306   -2.7451    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9450   -2.3326    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9450   -1.5076    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3177   -0.2747    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2145   -1.9201    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7296   -1.2526    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7296   -2.5875    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0395   -1.9201    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2770   -1.2056    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4520   -1.2056    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4520   -2.6345    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    6.2770   -2.6345    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.6895   -1.9200    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.5145   -1.9200    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.9639   -1.2281    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    7.5893   -0.4931    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    8.0387    0.1988    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    7.6641    0.9339    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    8.1134    1.6258    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.1743    2.6865    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2933    1.4846    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  2  0\n  2  3  1  0\n  3  4  2  0\n  4  5  1  0\n  5  6  2  0\n  1  6  1  0\n  3  7  1  0\n  6  8  1  0\n  8  9  1  0\n  9 10  2  0\n  9 11  1  0\n 11 12  1  0\n 11 13  1  0\n 11 14  1  0\n 13 14  1  0\n 12 15  1  0\n 15 16  1  0\n 18 19  2  0\n 19 20  1  0\n 20 21  2  0\n 17 21  1  0\n 17 16  2  0\n 16 18  1  0\n 22 23  2  0\n 23 24  1  0\n 24 25  2  0\n 25 26  1  0\n 26 27  2  0\n 22 27  1  0\n 20 28  1  0\n 28 22  1  0\n 29 30  1  0\n 29 31  2  0\n 26 31  1  0\n 30 27  1  0\n 29 32  1  0\n 33 34  2  0\n 35 36  1  0\n 36 37  2  0\n 33 37  1  0\n 34 32  1  0\n 32 35  2  0\n 37 38  1  0\n 38 39  1  0\n 39 40  1  0\n 40 41  1  0\n 41 42  1  0\n 42 43  1  0\n 12 44  2  0\n 21 45  1  0\nM  END\n> <chembl_id>\nCHEMBL3989926\n\n> <chembl_pref_name>\nSITRAVATINIB",
+        "standard_inchi": "InChI=1S/C33H29F2N5O4S/c1-43-15-14-36-18-20-2-8-25(38-19-20)29-17-26-30(45-29)28(10-13-37-26)44-27-9-7-23(16-24(27)35)40-32(42)33(11-12-33)31(41)39-22-5-3-21(34)4-6-22/h2-10,13,16-17,19,36H,11-12,14-15,18H2,1H3,(H,39,41)(H,40,42)",
+        "standard_inchi_key": "WLAVZAAODLTUSW-UHFFFAOYSA-N"
+      },
+      "molecule_synonyms": [
+        {
+          "molecule_synonym": "MG-516",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MG-516"
+        },
+        {
+          "molecule_synonym": "MG-91516",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MG-91516"
+        },
+        {
+          "molecule_synonym": "MGCD-516",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MGCD-516"
+        },
+        {
+          "molecule_synonym": "MGCD516",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MGCD516"
+        },
+        {
+          "molecule_synonym": "Sitravatinib",
+          "syn_type": "ATC",
+          "synonyms": "SITRAVATINIB"
+        },
+        {
+          "molecule_synonym": "Sitravatinib",
+          "syn_type": "INN",
+          "synonyms": "SITRAVATINIB"
+        },
+        {
+          "molecule_synonym": "Sitravatinib",
+          "syn_type": "OTHER",
+          "synonyms": "SITRAVATINIB"
+        },
+        {
+          "molecule_synonym": "Sitravatinib",
+          "syn_type": "USAN",
+          "synonyms": "SITRAVATINIB"
+        }
+      ],
+      "molecule_type": "Small molecule",
+      "natural_product": 0,
+      "oral": false,
+      "orphan": 0,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": "SITRAVATINIB",
+      "prodrug": 0,
+      "score": 42.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": false,
+      "topical": false,
+      "usan_stem": "-tinib",
+      "usan_stem_definition": "tyrosine kinase inhibitors",
+      "usan_substem": "-tinib",
+      "usan_year": 2016,
+      "veterinary": 0,
+      "withdrawn_flag": false
+    },
+    {
+      "atc_classifications": [],
+      "availability_type": null,
+      "biotherapeutic": null,
+      "black_box_warning": 0,
+      "chemical_probe": 0,
+      "chirality": 2,
+      "cross_references": [
+        {
+          "xref_id": "https://searchusan.ama-assn.org/finder/usan/search/SITRAVATINIB%20MALATE/relevant/1/",
+          "xref_name": "SITRAVATINIB MALATE",
+          "xref_src": "USAN"
+        }
+      ],
+      "dosed_ingredient": false,
+      "first_approval": null,
+      "first_in_class": 0,
+      "helm_notation": null,
+      "inorganic_flag": 0,
+      "max_phase": "2.0",
+      "molecule_chembl_id": "CHEMBL4298164",
+      "molecule_hierarchy": {
+        "active_chembl_id": "CHEMBL3989926",
+        "molecule_chembl_id": "CHEMBL4298164",
+        "parent_chembl_id": "CHEMBL3989926"
+      },
+      "molecule_properties": {
+        "alogp": "6.52",
+        "aromatic_rings": 5,
+        "full_molformula": "C37H35F2N5O9S",
+        "full_mwt": "763.78",
+        "hba": 8,
+        "hbd": 3,
+        "heavy_atoms": 45,
+        "mw_freebase": "629.69",
+        "np_likeness_score": "-1.36",
+        "num_ro5_violations": 2,
+        "psa": "114.47",
+        "qed_weighted": "0.11",
+        "ro3_pass": "N",
+        "rtb": 12
+      },
+      "molecule_structures": {
+        "canonical_smiles": "COCCNCc1ccc(-c2cc3nccc(Oc4ccc(NC(=O)C5(C(=O)Nc6ccc(F)cc6)CC5)cc4F)c3s2)nc1.O=C(O)CC(O)C(=O)O",
+        "molfile": "\n     RDKit          2D\n\n 54 58  0  0  0  0  0  0  0  0999 V2000\n    1.2040    4.3516    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9185    3.9391    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6329    4.3516    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3474    3.9391    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6329    5.1766    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.0619    4.3516    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3474    3.1141    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4895    3.9391    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2040    5.1766    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.2230    3.3140    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.9445    2.9140    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.9589    2.0891    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.2517    1.6642    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.5302    2.0642    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.5158    2.8891    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.7943    3.2891    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.1015    2.0393    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.0871    2.8642    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6510    2.0267    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.6510    2.8517    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.3655    3.2642    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9366    3.2642    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9366    1.6142    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2221    2.0267    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9366    0.7891    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.2221    0.3766    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5076    0.7891    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5076    1.6142    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5076   -0.8609    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2068   -0.4484    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2068    0.3766    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5076   -1.6859    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2068   -2.0984    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9213   -1.6859    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9213   -0.8609    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -7.6804    1.6891    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8088    3.9600    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9846    3.9960    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.2274    1.9887    0.0000 F   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7059   -1.9409    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.1908   -1.2734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7059   -0.6060    0.0000 S   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0158   -1.2734    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4283   -0.5590    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4283   -1.9879    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2533   -1.9879    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6658   -1.2735    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.2533   -0.5590    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4908   -1.2735    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.9033   -0.5590    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4908    0.1555    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.9033    0.8700    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.4908    1.5844    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n    5.9033    2.2989    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  3  5  1  0\n  4  6  2  0\n  4  7  1  0\n  1  8  2  0\n  1  9  1  0\n 10 11  2  0\n 11 12  1  0\n 12 13  2  0\n 13 14  1  0\n 14 15  2  0\n 10 15  1  0\n 17 18  2  0\n 16 18  1  0\n 16 15  1  0\n 19 20  1  0\n 20 21  1  0\n 18 21  1  0\n 23 24  2  0\n 19 23  1  0\n 22 20  2  0\n 25 26  2  0\n 26 27  1  0\n 27 28  2  0\n 23 25  1  0\n 24 28  1  0\n 29 30  2  0\n 30 31  1  0\n 27 31  1  0\n 32 33  2  0\n 33 34  1  0\n 34 35  2  0\n 29 32  1  0\n 30 35  1  0\n 12 36  1  0\n 21 37  1  0\n 37 38  1  0\n 38 21  1  0\n 28 39  1  0\n 40 41  2  0\n 41 42  1  0\n 34 40  1  0\n 35 42  1  0\n 41 43  1  0\n 45 46  1  0\n 46 47  2  0\n 47 48  1  0\n 44 48  2  0\n 44 43  1  0\n 43 45  2  0\n 47 49  1  0\n 49 50  1  0\n 50 51  1  0\n 51 52  1  0\n 52 53  1  0\n 53 54  1  0\nM  END\n> <chembl_id>\nCHEMBL4298164\n\n> <chembl_pref_name>\nSITRAVATINIB MALATE",
+        "standard_inchi": "InChI=1S/C33H29F2N5O4S.C4H6O5/c1-43-15-14-36-18-20-2-8-25(38-19-20)29-17-26-30(45-29)28(10-13-37-26)44-27-9-7-23(16-24(27)35)40-32(42)33(11-12-33)31(41)39-22-5-3-21(34)4-6-22;5-2(4(8)9)1-3(6)7/h2-10,13,16-17,19,36H,11-12,14-15,18H2,1H3,(H,39,41)(H,40,42);2,5H,1H2,(H,6,7)(H,8,9)",
+        "standard_inchi_key": "GDLGZWLGDROYHH-UHFFFAOYSA-N"
+      },
+      "molecule_synonyms": [
+        {
+          "molecule_synonym": "MGCD-516 L-MALATE",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MGCD-516 L-MALATE"
+        },
+        {
+          "molecule_synonym": "MGCD516 malate salt",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MGCD516 malate salt"
+        },
+        {
+          "molecule_synonym": "MGCD-516 MALATE SALT",
+          "syn_type": "RESEARCH_CODE",
+          "synonyms": "MGCD-516 MALATE SALT"
+        },
+        {
+          "molecule_synonym": "Sitravatinib l-malate",
+          "syn_type": "OTHER",
+          "synonyms": "SITRAVATINIB L-MALATE"
+        },
+        {
+          "molecule_synonym": "Sitravatinib malate",
+          "syn_type": "OTHER",
+          "synonyms": "SITRAVATINIB MALATE"
+        },
+        {
+          "molecule_synonym": "Sitravatinib malate",
+          "syn_type": "USAN",
+          "synonyms": "SITRAVATINIB MALATE"
+        }
+      ],
+      "molecule_type": "Small molecule",
+      "natural_product": 0,
+      "oral": false,
+      "orphan": 0,
+      "parenteral": false,
+      "polymer_flag": 0,
+      "pref_name": "SITRAVATINIB MALATE",
+      "prodrug": 0,
+      "score": 35.0,
+      "structure_type": "MOL",
+      "therapeutic_flag": false,
+      "topical": false,
+      "usan_stem": "-tinib",
+      "usan_stem_definition": "tyrosine kinase inhibitors",
+      "usan_substem": "-tinib",
+      "usan_year": 2019,
+      "veterinary": 0,
+      "withdrawn_flag": false
+    }
+  ],
+  "page_meta": {
+    "limit": 3,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 2
+  },
+  "_license_notice": "Data from the ChEMBL Database. Please review the licensing terms at https://www.ebi.ac.uk/chembl/"
+}

@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azenosertib Rescue: Surgical WEE1 Leads</title>
+    <style>
+        :where(:root) {
+            /* Generative UI Design System Core Semantic Tokens (0-specificity fallback so host :root tokens win) */
+            --background: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --card-border: #e2e8f0;
+            --foreground: #0f172a;
+            --muted-foreground: #64748b;
+            --muted: #f1f5f9;
+            --primary: #4f46e5;
+            --primary-foreground: #ffffff;
+            --accent: #6366f1;
+            --accent-hover: #4338ca;
+            
+            /* Status Badges */
+            --badge-success-bg: #ecfdf5;
+            --badge-success-txt: #059669;
+            --badge-warning-bg: #fffbeb;
+            --badge-warning-txt: #d97706;
+            --badge-danger-bg: #fff1f2;
+            --badge-danger-txt: #e11d48;
+            --badge-info-bg: #e0e7ff;
+            --badge-info-txt: #4338ca;
+
+            /* Compatibility Aliases */
+            --bg-page: var(--background);
+            --bg-card: var(--card);
+            --border-card: var(--card-border, var(--border));
+            --text-primary: var(--foreground);
+            --text-secondary: var(--muted-foreground);
+            --badge-green-bg: var(--badge-success-bg);
+            --badge-green-txt: var(--badge-success-txt);
+            --badge-amber-bg: var(--badge-warning-bg);
+            --badge-amber-txt: var(--badge-warning-txt);
+            --badge-red-bg: var(--badge-danger-bg);
+            --badge-red-txt: var(--badge-danger-txt);
+            --badge-blue-bg: var(--badge-info-bg);
+            --badge-blue-txt: var(--badge-info-txt);
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Google Sans", Helvetica, Arial, sans-serif;
+        }
+        :where(html.dark) {
+            --background: #0f172a;
+            --card: #1e293b;
+            --border: #334155;
+            --card-border: #334155;
+            --foreground: #f8fafc;
+            --muted-foreground: #94a3b8;
+            --muted: #1e293b;
+            --primary: #6366f1;
+            --primary-foreground: #ffffff;
+            --accent: #818cf8;
+            --accent-hover: #a5b4fc;
+
+            --badge-success-bg: rgba(16, 185, 129, 0.15);
+            --badge-success-txt: #34d399;
+            --badge-warning-bg: rgba(245, 158, 11, 0.15);
+            --badge-warning-txt: #fbbf24;
+            --badge-danger-bg: rgba(244, 63, 94, 0.15);
+            --badge-danger-txt: #fb7185;
+            --badge-info-bg: rgba(99, 102, 241, 0.15);
+            --badge-info-txt: #a5b4fc;
+        }
+        @media (prefers-color-scheme: dark) {
+            :where(:root:not(.light)) {
+                --background: #0f172a;
+                --card: #1e293b;
+                --border: #334155;
+                --card-border: #334155;
+                --foreground: #f8fafc;
+                --muted-foreground: #94a3b8;
+                --muted: #1e293b;
+                --primary: #6366f1;
+                --primary-foreground: #ffffff;
+                --accent: #818cf8;
+                --accent-hover: #a5b4fc;
+
+                --badge-success-bg: rgba(16, 185, 129, 0.15);
+                --badge-success-txt: #34d399;
+                --badge-warning-bg: rgba(245, 158, 11, 0.15);
+                --badge-warning-txt: #fbbf24;
+                --badge-danger-bg: rgba(244, 63, 94, 0.15);
+                --badge-danger-txt: #fb7185;
+                --badge-info-bg: rgba(99, 102, 241, 0.15);
+                --badge-info-txt: #a5b4fc;
+            }
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            padding: 16px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border-card);
+        }
+        .title-group h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .title-group .count {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        .controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .view-toggle {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .toggle-btn {
+            background: none;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: background 0.15s, color 0.15s;
+        }
+        .toggle-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        input.search {
+            padding: 6px 12px;
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 13px;
+            outline: none;
+            width: min(260px, 100%);
+            transition: border-color 0.15s;
+        }
+        input.search:focus {
+            border-color: var(--primary);
+        }
+        select.sort {
+            padding: 6px 10px;
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 13px;
+            outline: none;
+            cursor: pointer;
+        }
+        .action-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border-card);
+            border-radius: 8px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+        .action-btn:hover {
+            background: rgba(127,127,127,0.1);
+            border-color: var(--primary);
+        }
+
+        /* Grid View */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 3px 0 rgba(0,0,0,0.05), 0 1px 2px -1px rgba(0,0,0,0.05);
+            transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+            min-width: 0;
+            overflow: hidden;
+            contain: content;
+            cursor: pointer;
+            position: relative;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+        .card-header {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 6px;
+            width: 100%;
+            min-width: 0;
+        }
+        .badge-row {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+        .badge {
+            font-size: 10px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            letter-spacing: 0.2px;
+            display: inline-block;
+            vertical-align: middle;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .badge-green { background: var(--badge-green-bg); color: var(--badge-green-txt); }
+        .badge-amber { background: var(--badge-amber-bg); color: var(--badge-amber-txt); }
+        .badge-red { background: var(--badge-red-bg); color: var(--badge-red-txt); }
+        .badge-blue { background: var(--badge-blue-bg); color: var(--badge-blue-txt); }
+
+        .svg-container {
+            background: #ffffff !important;
+            border: 1px solid rgba(127,127,127,0.18);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 165px;
+            margin-bottom: 8px;
+            overflow: hidden;
+            width: 100%;
+            box-sizing: border-box;
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .card:hover .svg-container {
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .svg-container svg {
+            width: 100% !important;
+            height: 100% !important;
+            max-height: 155px;
+            display: block;
+        }
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            background: rgba(127,127,127,0.04);
+            padding: 6px 8px;
+            border-radius: 6px;
+        }
+        .prop-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-width: 0;
+            line-height: 1.25;
+        }
+        .prop-label {
+            font-size: 9.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: var(--text-secondary);
+        }
+        .prop-val {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .smiles-wrapper {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-width: 0;
+            overflow: hidden;
+        }
+        .smiles-row {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 10.5px;
+            color: var(--text-secondary);
+            background: rgba(127,127,127,0.07);
+            padding: 3px 6px;
+            border-radius: 6px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid transparent;
+            transition: border-color 0.15s, background 0.15s, color 0.15s;
+        }
+        .smiles-row:hover {
+            background: rgba(79,70,229,0.1);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .meta-list {
+            margin-top: 6px;
+            font-size: 10.5px;
+            color: var(--text-secondary);
+            border-top: 1px dashed rgba(127,127,127,0.15);
+            padding-top: 5px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            overflow: hidden;
+            width: 100%;
+        }
+        .meta-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: flex-start;
+            gap: 6px;
+            min-width: 0;
+            width: 100%;
+            line-height: 1.3;
+        }
+        .meta-key {
+            font-weight: 600;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 68%;
+            flex-shrink: 1;
+        }
+        .meta-val {
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            flex-shrink: 0;
+        }
+        .zoom-hint {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 10px;
+            background: rgba(0,0,0,0.65);
+            color: #ffffff;
+            padding: 2px 7px;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 0.15s;
+            pointer-events: none;
+        }
+        .card:hover .zoom-hint {
+            opacity: 1;
+        }
+
+        /* Scatter Plot View */
+        .scatter-view {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+        .scatter-svg {
+            width: 100%;
+            max-width: 680px;
+            max-height: min(340px, 40vh);
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        .scatter-dot {
+            cursor: pointer;
+            transition: r 0.15s, stroke-width 0.15s;
+        }
+        .scatter-dot:hover {
+            r: 9;
+            stroke: var(--primary);
+            stroke-width: 3;
+        }
+        .scatter-tooltip {
+            position: absolute;
+            background: rgba(15,23,42,0.94);
+            color: #ffffff;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s;
+            z-index: 1000;
+            line-height: 1.4;
+            max-width: 240px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* Instant Modal Pop-Out Zoom */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999999;
+            padding: 16px;
+            box-sizing: border-box;
+            overflow-y: auto;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.active {
+            display: flex !important;
+        }
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 16px;
+            max-width: 860px;
+            width: 95%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2), 0 8px 10px -6px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 100000000;
+            margin: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border-card);
+            background: rgba(127,127,127,0.04);
+        }
+        .modal-header h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 680px;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            line-height: 1;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .modal-close:hover {
+            background: rgba(127,127,127,0.15);
+            color: var(--text-primary);
+        }
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 20px;
+            align-items: start;
+            max-height: calc(90vh - 130px);
+        }
+        @media (max-width: 720px) {
+            .modal-body { grid-template-columns: 1fr; }
+        }
+        .modal-svg-view {
+            background: #ffffff !important;
+            border: 1px solid rgba(127,127,127,0.22);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 290px;
+            width: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .modal-svg-view svg {
+            width: 100% !important;
+            height: auto !important;
+            max-height: 280px;
+            display: block;
+        }
+        .modal-details {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            min-width: 0;
+        }
+        .modal-details > div {
+            min-width: 0;
+        }
+        .modal-smiles-box {
+            background: rgba(127,127,127,0.07);
+            border: 1px solid rgba(127,127,127,0.18);
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 11px;
+            word-break: break-all;
+            position: relative;
+            color: var(--text-primary);
+        }
+        .copy-btn {
+            margin-top: 6px;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: background 0.15s;
+        }
+        .copy-btn:hover {
+            background: var(--accent-hover);
+        }
+        .modal-props-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .modal-props-table tr {
+            border-bottom: 1px solid rgba(127,127,127,0.1);
+        }
+        .modal-props-table td {
+            padding: 6px 4px;
+            vertical-align: top;
+        }
+        .modal-props-table td.label {
+            color: var(--text-secondary);
+            font-weight: 500;
+            width: 46%;
+            padding-right: 10px;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .modal-props-table td.val {
+            width: 54%;
+            font-weight: 600;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+            overflow-wrap: anywhere;
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            border-top: 1px solid var(--border-card);
+            background: rgba(127,127,127,0.04);
+        }
+        .nav-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .nav-btn:hover {
+            background: rgba(127,127,127,0.12);
+        }
+        .nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .copy-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #202124;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            z-index: 2000000;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="title-group">
+            <h1>Azenosertib Rescue: Surgical WEE1 Leads</h1>
+            <span class="count" id="itemCount">Showing 7 compounds</span>
+        </div>
+        <div class="controls">
+            <div class="view-toggle">
+                <button class="toggle-btn active" id="btnGridView" onclick="switchView('grid')">Grid View</button>
+                <button class="toggle-btn" id="btnScatterView" onclick="switchView('scatter')">SAR Scatter Plot</button>
+            </div>
+            <input type="text" class="search" id="searchInput" placeholder="Filter: name, SMILES, mw&lt;450, pki&gt;9..." title="Smart filter: multi-term AND, OR, -exclude, phrases (&quot;ro5 pass&quot;), fields &amp; comparisons (mw&lt;450, clogp&lt;=3, mpo&gt;=4, pki&gt;9, ic50&lt;10, ro5=0, mw:300..450, pains:clean, series:macrocyclic)" oninput="filterGrid()">
+            <select class="sort" id="sortSelect" onchange="sortGrid()">
+                <option value="default">Default Order</option>
+                <option value="potency_desc">Potency (High &rarr; Low)</option>
+                <option value="potency_asc">Potency (Low &rarr; High)</option>
+                <option value="mw_asc">MW (Low &rarr; High)</option>
+                <option value="mw_desc">MW (High &rarr; Low)</option>
+                <option value="clogp_asc">cLogP (Low &rarr; High)</option>
+                <option value="clogp_desc">cLogP (High &rarr; Low)</option>
+                <option value="cns_mpo_desc">CNS MPO (High &rarr; Low)</option>
+                <option value="qed_desc">QED (High &rarr; Low)</option>
+                <option value="tpsa_asc">TPSA (Low &rarr; High)</option>
+            </select>
+            <button class="action-btn" onclick="exportFilteredCSV()">Export CSV</button>
+        </div>
+    </div>
+
+    <!-- 1. Grid View -->
+    <div class="grid" id="gridContainer"></div>
+
+    <!-- 2. SAR Scatter Plot View -->
+    <div class="scatter-view" id="scatterContainer" style="display: none;">
+        <div class="scatter-toolbar" style="width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; padding: 8px 14px; background: rgba(127,127,127,0.06); border-radius: 8px; border: 1px solid var(--border-card);">
+            <div id="scatterTitle" style="font-size: 13px; font-weight: 600; color: var(--text-primary);">
+                Structure-Activity Relationship (SAR) Landscape
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">X-Axis:</label>
+                    <select class="sort" id="scatterXSelect" onchange="updateScatterPlot()" style="font-size: 12px; padding: 4px 8px;"></select>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Y-Axis:</label>
+                    <select class="sort" id="scatterYSelect" onchange="updateScatterPlot()" style="font-size: 12px; padding: 4px 8px;"></select>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <label style="font-size: 11px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase;">Color:</label>
+                    <select class="sort" id="scatterColorSelect" onchange="updateScatterPlot()" style="font-size: 12px; padding: 4px 8px;"></select>
+                </div>
+            </div>
+        </div>
+        <svg class="scatter-svg" id="scatterSvg" viewBox="0 0 800 480"></svg>
+        <div class="scatter-tooltip" id="scatterTooltip"></div>
+    </div>
+
+    <!-- Modal Pop-Out Zoom View -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnBackdrop(event)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modalTitle">Compound Name</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-svg-view" id="modalSvg"></div>
+                <div class="modal-details">
+                    <div class="badge-row" id="modalBadges"></div>
+                    <div>
+                        <div style="font-size:11px; font-weight:600; color:var(--text-secondary); margin-bottom:4px;">CANONICAL SMILES</div>
+                        <div class="modal-smiles-box" id="modalSmiles"></div>
+                        <button class="copy-btn" id="modalCopyBtn" onclick="copyCurrentModalSmiles()">Copy SMILES</button>
+                    </div>
+                    <div>
+                        <div style="font-size:11px; font-weight:600; color:var(--text-secondary); margin-bottom:4px; margin-top:8px;">PROPERTIES & METADATA</div>
+                        <table class="modal-props-table" id="modalPropsTable"></table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="nav-btn" id="prevBtn" onclick="navigateModal(-1)">&larr; Previous</button>
+                <span style="font-size:12px; color:var(--text-secondary);" id="modalIndexText">1 of 10</span>
+                <button class="nav-btn" id="nextBtn" onclick="navigateModal(1)">Next &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="copy-toast" id="copyToast">SMILES copied to clipboard!</div>
+
+    <script>
+        let rawData = [];
+        let currentData = [];
+        let currentModalIndex = 0;
+        let currentView = 'grid';
+
+        function showCopyToast(msg = "SMILES copied to clipboard!") {
+            const toast = document.getElementById("copyToast");
+            toast.textContent = msg;
+            toast.style.opacity = "1";
+            setTimeout(() => { toast.style.opacity = "0"; }, 1500);
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function copySmiles(smiles, e) {
+            if (e) e.stopPropagation();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(smiles);
+            }
+            showCopyToast();
+        }
+
+        function copySmilesByIdx(dataIndex, e) {
+            if (e) e.stopPropagation();
+            const item = currentData.find(d => d.idx === dataIndex) || rawData.find(d => d.idx === dataIndex);
+            if (item && item.smiles) {
+                copySmiles(item.smiles);
+            }
+        }
+
+        function copyCurrentModalSmiles() {
+            const item = currentData[currentModalIndex];
+            if (item) copySmiles(item.smiles);
+        }
+
+        function switchView(viewName) {
+            currentView = viewName;
+            const btnGrid = document.getElementById("btnGridView");
+            const btnScatter = document.getElementById("btnScatterView");
+            const gridEl = document.getElementById("gridContainer");
+            const scatterEl = document.getElementById("scatterContainer");
+
+            if (viewName === 'grid') {
+                btnGrid.classList.add("active");
+                btnScatter.classList.remove("active");
+                gridEl.style.display = "grid";
+                scatterEl.style.display = "none";
+                renderCards(currentData);
+            } else {
+                btnScatter.classList.add("active");
+                btnGrid.classList.remove("active");
+                gridEl.style.display = "none";
+                scatterEl.style.display = "flex";
+                renderScatterPlot(currentData);
+            }
+        }
+
+        const _DISC_TIER_RE = /^(?:(?:Grade|Bin|Category|Class|Tier)\s+)?[A-F](?:\s*\(.*\))?$|^(\+{1,6}|\*{1,6})$/i;
+        const _DISC_TIER_CELL_RE = /^(?:(?:Grade|Bin|Category|Class|Tier)\s+)?([A-F])(?:\s*\(.*\))?$/i;
+        const _DISC_POTENCY_DISP_RE = /:\s*(?:(?:(?:Grade|Bin|Category|Class|Tier)\s+)?[A-F](?:\s*\(|$)|\++|\*+)/i;
+        const _hasOwn = (obj, k) => Boolean(obj) && Object.prototype.hasOwnProperty.call(obj, k);
+
+        function getBadgesHtml(item) {
+            let badges = '';
+            // Primary Potency Badge (continuous or discrete bin/range)
+            if (item.potency_display) {
+                const pScore = item.potency_score;
+                let potCls = 'badge-blue';
+                if (pScore !== null && pScore !== undefined && !isNaN(pScore)) {
+                    const isDiscBin = _DISC_POTENCY_DISP_RE.test(item.potency_display);
+                    if (isDiscBin ? pScore >= 3.5 : pScore >= 7.0) potCls = 'badge-green';
+                    else if (isDiscBin ? pScore < 1.5 : pScore < 5.5) potCls = 'badge-amber';
+                }
+                badges += `<span class="badge ${potCls}" title="${escapeHtmlAttr(item.potency_display)}">${escapeHtmlAttr(item.potency_display)}</span>`;
+            }
+
+            // Ro5 Badge
+            if (item.ro5_violations === 0) {
+                badges += '<span class="badge badge-green">Ro5 Pass</span>';
+            } else if (item.ro5_violations === 1) {
+                badges += '<span class="badge badge-amber">Ro5: 1 viol</span>';
+            } else if (item.ro5_violations !== null && item.ro5_violations !== undefined) {
+                badges += `<span class="badge badge-red">Ro5: ${item.ro5_violations} viol</span>`;
+            }
+
+            // PAINS Badge
+            if (item.pains && item.pains.toLowerCase().includes("clean")) {
+                badges += '<span class="badge badge-green">PAINS Clean</span>';
+            } else if (item.pains) {
+                badges += `<span class="badge badge-red" title="${escapeHtmlAttr(item.pains)}">PAINS Alert</span>`;
+            }
+
+            // CNS MPO Badge
+            if (item.cns_mpo !== null && item.cns_mpo !== undefined && !isNaN(item.cns_mpo) && item.cns_mpo >= 0) {
+                const cls = item.cns_mpo >= 4.0 ? 'badge-blue' : (item.cns_mpo >= 3.0 ? 'badge-amber' : 'badge-red');
+                badges += `<span class="badge ${cls}">MPO: ${item.cns_mpo}</span>`;
+            }
+
+            return badges;
+        }
+
+        function openModal(dataIndex) {
+            currentModalIndex = currentData.findIndex(item => item.idx === dataIndex);
+            if (currentModalIndex === -1) currentModalIndex = 0;
+            renderModalContent();
+            const overlay = document.getElementById("modalOverlay");
+            overlay.classList.add("active");
+            const card = document.querySelector(".modal-card");
+            if (card) {
+                card.scrollIntoView({ block: "center", inline: "center", behavior: "auto" });
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("modalOverlay").classList.remove("active");
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target === document.getElementById("modalOverlay")) {
+                closeModal();
+            }
+        }
+
+        function navigateModal(direction) {
+            const nextIdx = currentModalIndex + direction;
+            if (nextIdx >= 0 && nextIdx < currentData.length) {
+                currentModalIndex = nextIdx;
+                renderModalContent();
+            }
+        }
+
+        const _SMILES_COL_HINT = "SMILES";
+        const _MODAL_SKIP_KEYS = new Set(["ROMol", "svg_data", "MW", "cLogP", "TPSA", "HBD", "HBA", "RotB", "Fsp3", "QED", "CNS_MPO", "PAINS_Status", "Ro5_Violations", "SMILES", "ID"]);
+        const _isModalSkipKey = k => _MODAL_SKIP_KEYS.has(k);
+        function _isCardSkipKey(k) {
+            return (
+                _MODAL_SKIP_KEYS.has(k) ||
+                _isSmilesColKey(k) ||
+                _isInchikeyColKey(k) ||
+                /(?:^|[\s_-])(?:inchi|smarts)$/i.test(k) ||
+                /(?:InChI|SMARTS)$/.test(k)
+            );
+        }
+
+        const _ANON_PATENT_COL_RE = /^(?:patent_table|pat|[a-z]{2,4}\d{5,}[a-z0-9]*)_col_(\d+)(?:_(?:nm|pactivity|range))?$/i;
+        const _NAMED_ASSAY_KEY_RE = /(?:^|_)p?(?:(?:ic|ec|ac|gi|ed|cc)_?50|ki|kd|mic)(?:_|$)/i;
+        const _LOG_POTENCY_KEY_RE = /(?:_pactivity$|(?:^|_)p(?:(?:ic|ec|ac|gi|ed|cc)_?50|ki|kd)(?:_|$))/i;
+        const _META_UNIT_SUFFIX_RE = /(?:^|_)(?:units?|type|qualifier|operator|relation|comment)$/i;
+        const _BIO_TYPE_TOKEN_RE = /(?:wild|cell)_type|(?:sub|geno|pheno)type/gi;
+        const _POTENCY_CELL_JS_RE = /^([<>~=\u2248\u2264\u2265]*)\s*(\d+(?:\.\d+)?)\s*(pm|nm|um|\u03bcm|\u00b5m|mm)?$/i;
+        const _LOG_CELL_JS_RE = /^([<>~=\u2248\u2264\u2265]*)\s*(-?\d+(?:\.\d+)?)$/;
+
+        function _isNamedAssayMetaKey(k) {
+            const kl = String(k).toLowerCase();
+            if (kl.endsWith('_range') || _ANON_PATENT_COL_RE.test(kl)) return false;
+            if (kl.startsWith('patent_assay_')) return kl.length > 'patent_assay_'.length;
+            if (_META_UNIT_SUFFIX_RE.test(kl.replace(_BIO_TYPE_TOKEN_RE, ''))) return false;
+            return _NAMED_ASSAY_KEY_RE.test(kl);
+        }
+
+        function _canonPotencyQual(rawQual) {
+            const q = String(rawQual || '').trim();
+            if (q.startsWith('<') || q.startsWith('\u2264')) return '<';
+            if (q.startsWith('>') || q.startsWith('\u2265')) return '>';
+            return '';
+        }
+
+        function _defaultUnitForKey(k) {
+            const kl = String(k || '').toLowerCase().replace(/_range$/, '');
+            if (kl.endsWith('_pm')) return 'pm';
+            if (kl.endsWith('_um') || kl.endsWith('_\u03bcm') || kl.endsWith('_\u00b5m')) return 'um';
+            if (kl.endsWith('_mm')) return 'mm';
+            return 'nm';
+        }
+
+        function _cellPotencySig(val, key = '') {
+            if (!_hasMetaVal(val)) return null;
+            const s = String(val).trim();
+            if (!s || /^(?:nan|none|nd|n\/a|-)$/i.test(s)) return null;
+            const kl = String(key || '').toLowerCase();
+            if (_LOG_POTENCY_KEY_RE.test(kl)) {
+                const lm = _LOG_CELL_JS_RE.exec(s);
+                if (lm && Number.isFinite(Number(lm[2]))) {
+                    return { pAct: Math.round(Number(lm[2]) * 1000) / 1000, qual: _canonPotencyQual(lm[1]), text: s.toLowerCase() };
+                }
+                return { pAct: null, qual: '', text: s.toLowerCase().replace(/\s+/g, ' ') };
+            }
+            const m = _POTENCY_CELL_JS_RE.exec(s);
+            if (m) {
+                const num = Number(m[2]);
+                if (Number.isFinite(num) && num > 0) {
+                    const unit = (m[3] || _defaultUnitForKey(kl)).toLowerCase();
+                    const offset = unit === 'pm' ? 12.0 : ((unit === 'um' || unit === '\u03bcm' || unit === '\u00b5m') ? 6.0 : (unit === 'mm' ? 3.0 : 9.0));
+                    const pAct = Math.round((offset - Math.log10(num)) * 1000) / 1000;
+                    return { pAct, qual: _canonPotencyQual(m[1]), text: s.toLowerCase() };
+                }
+            }
+            return { pAct: null, qual: '', text: s.toLowerCase().replace(/\s+/g, ' ') };
+        }
+
+        function _potencySigsMatch(a, b) {
+            if (!a || !b) return false;
+            if (a.pAct !== null && b.pAct !== null) {
+                return a.qual === b.qual && Math.abs(a.pAct - b.pAct) <= 0.02;
+            }
+            if (a.pAct === null && b.pAct === null) {
+                return a.text === b.text;
+            }
+            return false;
+        }
+
+        function _authoritativeSigsFromKeys(meta, keys) {
+            const rawSigs = [];
+            const derivedSigs = [];
+            for (const k of keys) {
+                const sig = _cellPotencySig(_hasOwn(meta, k) ? meta[k] : null, k);
+                if (!sig) continue;
+                const kl = String(k).toLowerCase();
+                if (!/_(?:nm|pactivity)$/i.test(kl) && !_LOG_POTENCY_KEY_RE.test(kl)) {
+                    rawSigs.push(sig);
+                } else {
+                    derivedSigs.push(sig);
+                }
+            }
+            return rawSigs.length > 0 ? rawSigs : derivedSigs;
+        }
+
+        function _findMetaKeyCI(meta, targetKey) {
+            const tl = targetKey.toLowerCase();
+            return Object.keys(meta).find(mk => mk.toLowerCase() === tl && _hasOwnMetaVal(meta, mk)) || null;
+        }
+
+        function _areAnonColsCovered(meta) {
+            const anonKeysByIdxPrefix = new Map();
+            const namedKeysByStem = new Map();
+            let hasPatentAssay = false;
+            for (const mk of Object.keys(meta)) {
+                if (!_hasOwnMetaVal(meta, mk)) continue;
+                const m = _ANON_PATENT_COL_RE.exec(mk);
+                if (m) {
+                    if (/_range$/i.test(mk)) continue;
+                    const idx = Number(m[1]);
+                    const pfx = mk.toLowerCase().replace(/_(?:nm|pactivity)$/i, '');
+                    if (!anonKeysByIdxPrefix.has(idx)) anonKeysByIdxPrefix.set(idx, new Map());
+                    const byPfx = anonKeysByIdxPrefix.get(idx);
+                    if (!byPfx.has(pfx)) byPfx.set(pfx, []);
+                    byPfx.get(pfx).push(mk);
+                    continue;
+                }
+                if (_isNamedAssayMetaKey(mk)) {
+                    if (/^patent_assay_/i.test(mk)) hasPatentAssay = true;
+                    const stem = mk.toLowerCase()
+                        .replace(/^patent_assay_/i, '')
+                        .replace(/_(?:nm|pactivity|range)$/i, '')
+                        .replace(/(^|_)p((?:ic|ec|ac|gi|ed|cc)_?50|ki|kd)(?=_|$)/gi, '$1$2')
+                        .split('_').filter(Boolean).sort().join('_');
+                    if (!namedKeysByStem.has(stem)) namedKeysByStem.set(stem, []);
+                    namedKeysByStem.get(stem).push(mk);
+                }
+            }
+            if (anonKeysByIdxPrefix.size === 0) return false;
+            const anonEntries = [];
+            for (const [idx, byPfx] of anonKeysByIdxPrefix.entries()) {
+                const sigs = [];
+                for (const pfxKeys of byPfx.values()) {
+                    sigs.push(..._authoritativeSigsFromKeys(meta, pfxKeys));
+                }
+                if (sigs.length > 0) anonEntries.push([idx, sigs]);
+            }
+            if (anonEntries.length === 0) return false;
+            const namedEntries = [];
+            for (const [stem, skeys] of namedKeysByStem.entries()) {
+                const sigs = _authoritativeSigsFromKeys(meta, skeys);
+                if (sigs.length > 0) namedEntries.push([stem, sigs]);
+            }
+            const maxAnonIdx = Math.max(...anonEntries.map(e => e[0]));
+            if (namedEntries.length < anonEntries.length || (!hasPatentAssay && namedEntries.length < maxAnonIdx)) {
+                return false;
+            }
+            const adj = anonEntries.map(([, asigs]) => {
+                const matches = [];
+                for (let j = 0; j < namedEntries.length; j++) {
+                    const nsigs = namedEntries[j][1];
+                    if (asigs.every(asig => nsigs.some(nsig => _potencySigsMatch(asig, nsig)))) {
+                        matches.push(j);
+                    }
+                }
+                return matches;
+            });
+            if (adj.some(m => m.length === 0)) return false;
+            const matchRight = new Array(namedEntries.length).fill(-1);
+            function _dfs(i, seen) {
+                for (const j of adj[i]) {
+                    if (seen[j]) continue;
+                    seen[j] = true;
+                    if (matchRight[j] === -1 || _dfs(matchRight[j], seen)) {
+                        matchRight[j] = i;
+                        return true;
+                    }
+                }
+                return false;
+            }
+            for (let i = 0; i < anonEntries.length; i++) {
+                if (!_dfs(i, new Array(namedEntries.length).fill(false))) return false;
+            }
+            return true;
+        }
+
+        function _hasMetaKeyCI(meta, targetKey) {
+            const tl = targetKey.toLowerCase();
+            return Object.keys(meta).some(mk => mk.toLowerCase() === tl && _hasOwnMetaVal(meta, mk));
+        }
+
+        function _metaPriorityScore(k) {
+            const kl = k.toLowerCase();
+            if (kl === 'patent_example_id' || kl === 'paper_compound_id') return 1;
+            if (kl.startsWith('patent_assay_') && !kl.endsWith('_range')) return 2;
+            if (_isNamedAssayMetaKey(kl) || /^(?:pchembl_value|activity_value|activity_bin)$/i.test(kl)) return 3;
+            if (kl === 'target_name' || kl === 'chiral_peak') return 4;
+            if (kl.startsWith('patent_table_col_') && !kl.endsWith('_range')) return 5;
+            if (kl === 'patent_id' || kl === 'document_id' || kl === 'source') return 20;
+            return 10;
+        }
+
+        function _hasMetaVal(v) {
+            return v !== null && v !== undefined && v !== '';
+        }
+
+        function _hasOwnMetaVal(meta, k) {
+            return _hasOwn(meta, k) && _hasMetaVal(meta[k]);
+        }
+
+        function _formatMetaKey(k) {
+            const raw = String(k).trim();
+            return raw.replace(/[_\s]+/g, ' ').trim() || raw;
+        }
+
+        function _formatMetaVal(v, k = '') {
+            if (v === null || v === undefined) return '';
+            const s = String(v).trim();
+            if (k && /(?:^|[\s_-])(?:id|cas|cid|sid|code|number|no\.?|num|idx)$/i.test(String(k))) {
+                return s;
+            }
+            if (/^-?\d+\.\d{3,}$/.test(s)) {
+                const num = Number(s);
+                if (num === 0 || Math.abs(num) >= 0.1) {
+                    return parseFloat(num.toFixed(2)).toString();
+                }
+                return parseFloat(num.toPrecision(2)).toString();
+            }
+            return s;
+        }
+
+        function _normFieldKey(s) {
+            return String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+        }
+
+        function _isSmilesColKey(k) {
+            if (_SMILES_COL_HINT && k === _SMILES_COL_HINT) return true;
+            const nk = _normFieldKey(k);
+            return nk === 'smi' || nk.endsWith('smiles');
+        }
+
+        function _isInchikeyColKey(k) {
+            return _normFieldKey(k).endsWith('inchikey');
+        }
+
+        function _isFormulaColKey(k) {
+            const nk = _normFieldKey(k);
+            return nk === 'molecularformula' || nk === 'formula' || nk === 'molformula' || nk === 'chemicalformula';
+        }
+
+        const _normMetaKey = k => String(k).toLowerCase().replace(/[\W_]+/g, '_').replace(/^_+|_+$/g, '');
+
+        function _isVisibleMetaKey(meta, k, skipOrFn = _isModalSkipKey, anonCovered = null) {
+            const isSkipped = typeof skipOrFn === 'function'
+                ? skipOrFn(k)
+                : Boolean(skipOrFn && typeof skipOrFn.has === 'function' && skipOrFn.has(k));
+            if (isSkipped || !_hasOwnMetaVal(meta, k)) return false;
+            const nk = _normMetaKey(k);
+            if (nk.endsWith('_range')) {
+                const baseNorm = nk.slice(0, -6);
+                const hasBase = Object.keys(meta).some(mk => mk !== k && _hasOwnMetaVal(meta, mk) && (
+                    _normMetaKey(mk) === baseNorm ||
+                    (nk === 'activity_range' && (_normMetaKey(mk) === 'activity_value' || _normMetaKey(mk) === 'activity_bin')) ||
+                    (nk === 'standard_range' && _normMetaKey(mk) === 'standard_value')
+                ));
+                if (hasBase) return false;
+            }
+            const anonMatch = _ANON_PATENT_COL_RE.exec(k);
+            if (anonMatch) {
+                if (anonCovered === null ? _areAnonColsCovered(meta) : anonCovered) return false;
+                if (!/^patent_table_col_/i.test(k)) {
+                    const colIdx = anonMatch[1];
+                    const kl = k.toLowerCase();
+                    if (kl.endsWith('_range')) {
+                        const canonRng = _findMetaKeyCI(meta, `patent_table_col_${colIdx}_range`);
+                        if (canonRng && String(meta[canonRng]).trim().toLowerCase() === String(meta[k]).trim().toLowerCase()) {
+                            return false;
+                        }
+                    } else if (/_(?:nm|pactivity)$/i.test(kl)) {
+                        const sfx = kl.endsWith('_nm') ? '_nM' : '_pActivity';
+                        const sameUnitCanon = _findMetaKeyCI(meta, `patent_table_col_${colIdx}${sfx}`);
+                        const rawCanon = _findMetaKeyCI(meta, `patent_table_col_${colIdx}`);
+                        const refKey = sameUnitCanon || rawCanon;
+                        if (refKey && _potencySigsMatch(_cellPotencySig(meta[k], k), _cellPotencySig(meta[refKey], refKey))) {
+                            return false;
+                        }
+                    } else {
+                        const canonKeys = ['', '_nM', '_pActivity']
+                            .map(sfx => _findMetaKeyCI(meta, `patent_table_col_${colIdx}${sfx}`))
+                            .filter(Boolean);
+                        const canonSigs = _authoritativeSigsFromKeys(meta, canonKeys);
+                        const kSig = _cellPotencySig(meta[k], k);
+                        if (kSig && canonSigs.some(cs => _potencySigsMatch(kSig, cs))) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            if (k.length > 3 && /_nm$/i.test(k) && _hasMetaKeyCI(meta, k.slice(0, -3))) return false;
+            if (k.length > 10 && /_pactivity$/i.test(k)) {
+                const stem = k.slice(0, -10);
+                if (_hasMetaKeyCI(meta, stem) || _hasMetaKeyCI(meta, `${stem}_nM`)) return false;
+            }
+            return true;
+        }
+
+        function _visibleMetaKeys(meta, skipOrFn = _isModalSkipKey) {
+            const anonCovered = _areAnonColsCovered(meta);
+            return Object.keys(meta)
+                .filter(k => _isVisibleMetaKey(meta, k, skipOrFn, anonCovered))
+                .sort((a, b) => _metaPriorityScore(a) - _metaPriorityScore(b));
+        }
+
+        function _formatMetaEntryVal(meta, k) {
+            let valStr = _formatMetaVal(_hasOwn(meta, k) ? meta[k] : null, k);
+            const nk = _normMetaKey(k);
+            const targetRng = nk + '_range';
+            const hasActBin = Object.keys(meta).some(mk => _normMetaKey(mk) === 'activity_bin' && _hasOwnMetaVal(meta, mk));
+            const allowActRng = nk === 'activity_bin' || (nk === 'activity_value' && !hasActBin);
+            const rngKey = Object.keys(meta).find(mk => _hasOwnMetaVal(meta, mk) && (
+                _normMetaKey(mk) === targetRng ||
+                (allowActRng && _normMetaKey(mk) === 'activity_range') ||
+                (nk === 'standard_value' && _normMetaKey(mk) === 'standard_range')
+            ));
+            const rngVal = rngKey ? meta[rngKey] : null;
+            if (rngVal && !valStr.includes(String(rngVal))) {
+                valStr = `${valStr} (${rngVal})`;
+            }
+            return valStr;
+        }
+        function renderModalContent() {
+            const item = currentData[currentModalIndex];
+            if (!item) return;
+
+            document.getElementById("modalTitle").textContent = item.id;
+            document.getElementById("modalSvg").innerHTML = item.svg;
+            document.getElementById("modalSmiles").textContent = item.smiles;
+            document.getElementById("modalIndexText").textContent = `${currentModalIndex + 1} of ${currentData.length}`;
+            document.getElementById("modalBadges").innerHTML = getBadgesHtml(item);
+
+            document.getElementById("prevBtn").disabled = currentModalIndex === 0;
+            document.getElementById("nextBtn").disabled = currentModalIndex === currentData.length - 1;
+
+            const fmtVal = (v, suffix = '') => (v !== null && v !== undefined && !isNaN(v)) ? `${v}${suffix}` : 'N/A';
+
+            let propsHtml = '<colgroup><col style="width:46%"><col style="width:54%"></colgroup>';
+            if (item.potency_display) {
+                propsHtml += `<tr><td class="label">Primary Bioactivity:</td><td class="val">${escapeHtmlAttr(item.potency_display)}</td></tr>`;
+            }
+            propsHtml += `
+                <tr><td class="label">Molecular Weight:</td><td class="val">${fmtVal(item.mw, ' g/mol')}</td></tr>
+                <tr><td class="label">cLogP (Crippen):</td><td class="val">${fmtVal(item.clogp)}</td></tr>
+                <tr><td class="label">TPSA:</td><td class="val">${fmtVal(item.tpsa, ' Å²')}</td></tr>
+                <tr><td class="label">H-Bond Donors (HBD):</td><td class="val">${fmtVal(item.hbd)}</td></tr>
+                <tr><td class="label">H-Bond Acceptors (HBA):</td><td class="val">${fmtVal(item.hba)}</td></tr>
+                <tr><td class="label">Rotatable Bonds:</td><td class="val">${fmtVal(item.rotb)}</td></tr>
+                <tr><td class="label">Fraction Csp3:</td><td class="val">${fmtVal(item.fsp3)}</td></tr>
+                <tr><td class="label">QED Drug-Likeness:</td><td class="val">${fmtVal(item.qed)}</td></tr>
+                <tr><td class="label">Pfizer CNS MPO:</td><td class="val">${fmtVal(item.cns_mpo, ' / 6.0')}</td></tr>
+                <tr><td class="label">PAINS / Brenk Alerts:</td><td class="val">${escapeHtmlAttr(item.pains || 'Clean')}</td></tr>
+            `;
+
+            if (item.meta) {
+                for (const k of _visibleMetaKeys(item.meta)) {
+                    const dispK = _formatMetaKey(k);
+                    const valStr = _formatMetaEntryVal(item.meta, k);
+                    propsHtml += `<tr><td class="label" title="${escapeHtmlAttr(k)}">${escapeHtmlAttr(dispK)}:</td><td class="val">${escapeHtmlAttr(valStr)}</td></tr>`;
+                }
+            }
+            document.getElementById("modalPropsTable").innerHTML = propsHtml;
+        }
+
+        // Keyboard Navigation
+        document.addEventListener("keydown", (e) => {
+            const overlay = document.getElementById("modalOverlay");
+            if (!overlay || !overlay.classList.contains("active")) return;
+            if (e.key === "Escape") closeModal();
+            else if (e.key === "ArrowLeft") navigateModal(-1);
+            else if (e.key === "ArrowRight") navigateModal(1);
+        });
+
+        function renderCards(data) {
+            const container = document.getElementById("gridContainer");
+            const countEl = document.getElementById("itemCount");
+            countEl.textContent = `Showing ${data.length} of ${rawData.length} compounds`;
+            
+            if (data.length === 0) {
+                container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: var(--text-secondary);">No matching compounds found.</div>';
+                return;
+            }
+
+            const fmtCardVal = (v, decimals = 1) => {
+                if (v === null || v === undefined || isNaN(v)) return 'N/A';
+                const num = Number(v);
+                return Number.isInteger(num) ? String(num) : parseFloat(num.toFixed(decimals)).toString();
+            };
+
+            container.innerHTML = data.map(item => {
+                let extraMeta = '';
+                if (item.meta) {
+                    const keys = _visibleMetaKeys(item.meta, _isCardSkipKey);
+                    if (keys.length > 0) {
+                        extraMeta = '<div class="meta-list">' + keys.slice(0, 3).map(k => {
+                            const dispK = _formatMetaKey(k);
+                            const valStr = _formatMetaEntryVal(item.meta, k);
+                            return `<div class="meta-row"><span class="meta-key" title="${escapeHtmlAttr(k)}">${escapeHtmlAttr(dispK)}:</span><span class="meta-val" title="${escapeHtmlAttr(valStr)}">${escapeHtmlAttr(valStr)}</span></div>`;
+                        }).join('') + '</div>';
+                    }
+                }
+
+                const badgesHtml = getBadgesHtml(item);
+                const fullTitle = (item.meta && _hasOwnMetaVal(item.meta, 'compound_name') && item.meta.compound_name !== item.id)
+                    ? `${item.id} — ${item.meta.compound_name}`
+                    : item.id;
+
+                return `
+                <div class="card" onclick="openModal(${item.idx})">
+                    <div class="zoom-hint">Click to Zoom</div>
+                    <div class="card-header" title="${escapeHtmlAttr(fullTitle)}">${escapeHtmlAttr(item.id)}</div>
+                    <div class="badge-row">${badgesHtml}</div>
+                    <div class="svg-container">${item.svg}</div>
+                    <div class="props-grid">
+                        <div class="prop-item"><span class="prop-label">MW</span><span class="prop-val">${fmtCardVal(item.mw, 1)}</span></div>
+                        <div class="prop-item"><span class="prop-label">cLogP</span><span class="prop-val">${fmtCardVal(item.clogp, 2)}</span></div>
+                        <div class="prop-item"><span class="prop-label">TPSA</span><span class="prop-val">${fmtCardVal(item.tpsa, 1)}</span></div>
+                    </div>
+                    <div class="smiles-wrapper">
+                        <div class="smiles-row" title="Click to copy SMILES" onclick="copySmilesByIdx(${item.idx}, event)">${escapeHtmlAttr(item.smiles)}</div>
+                    </div>
+                    ${extraMeta}
+                </div>
+                `;
+            }).join('');
+        }
+
+        let scatterInitialized = false;
+        const _ACTIVE_COL_HINT = "";
+
+        function initScatterControls() {
+            if (scatterInitialized || rawData.length === 0) return;
+            const xSel = document.getElementById("scatterXSelect");
+            const ySel = document.getElementById("scatterYSelect");
+            const cSel = document.getElementById("scatterColorSelect");
+            if (!xSel || !ySel || !cSel) return;
+
+            const propKeys = new Set();
+            rawData.forEach(item => {
+                if (item.props) {
+                    Object.keys(item.props).forEach(k => {
+                        if (typeof item.props[k] === 'number' && !isNaN(item.props[k])) {
+                            propKeys.add(k);
+                        }
+                    });
+                }
+            });
+
+            const keysArr = Array.from(propKeys);
+            const priorityOrder = [_ACTIVE_COL_HINT, "pIC50", "pchembl_value", "pKi", "IC50_nM", "activity_value", "activity_bin", "cLogP", "MW", "TPSA", "CNS_MPO", "QED", "RotB", "Fsp3", "HBD", "HBA", "Ro5_Violations"].filter(Boolean);
+            keysArr.sort((a, b) => {
+                const ia = priorityOrder.indexOf(a);
+                const ib = priorityOrder.indexOf(b);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return a.localeCompare(b);
+            });
+
+            [xSel, ySel, cSel].forEach(sel => {
+                sel.innerHTML = keysArr.map(k => `<option value="${escapeHtmlAttr(k)}">${escapeHtmlAttr(k)}</option>`).join('');
+            });
+
+            const _isMetaAxis = k => /(?:^|[\W_])(?:units?|qualifier|operator|relation|flag|comment|range)(?:$|[\W_])/i.test(k);
+            let potencyKey = (_ACTIVE_COL_HINT && keysArr.includes(_ACTIVE_COL_HINT))
+                ? _ACTIVE_COL_HINT
+                : keysArr.find(k => !_isMetaAxis(k) && /(?:^|[\W_])(?:p?(?:ic|ec|ac|gi)_?50|p?ki|p?kd|p?mic|pchembl|pactivity|potency|activity)/i.test(k));
+            const clogpKey = keysArr.find(k => /^cLogP$|^LogP$/i.test(k)) || "cLogP";
+            const mwKey = keysArr.find(k => /^MW$/i.test(k)) || "MW";
+            const colorKey = keysArr.find(k => /CNS_MPO|QED|Ro5_Violations/i.test(k)) || "Ro5_Violations";
+
+            if (potencyKey) {
+                ySel.value = potencyKey;
+                const xCandidates = [clogpKey, mwKey, ...keysArr].filter(k => k !== potencyKey && keysArr.includes(k));
+                xSel.value = xCandidates[0] || keysArr[0];
+            } else {
+                xSel.value = keysArr.includes(mwKey) ? mwKey : keysArr[0];
+                ySel.value = keysArr.includes(clogpKey) ? clogpKey : (keysArr[1] || keysArr[0]);
+            }
+            cSel.value = keysArr.includes(colorKey) ? colorKey : (keysArr[2] || keysArr[0]);
+
+            scatterInitialized = true;
+        }
+
+        function updateScatterPlot() {
+            renderScatterPlot(currentData);
+        }
+
+        const _SCALAR_ITEM_FIELDS = new Set(['mw', 'clogp', 'tpsa', 'hbd', 'hba', 'rotb', 'fsp3', 'qed', 'cns_mpo', 'ro5_violations']);
+
+        function getCompoundValue(item, propName) {
+            if (!item || !propName) return null;
+            if (_hasOwn(item.props, propName) && item.props[propName] !== undefined && item.props[propName] !== null) {
+                return item.props[propName];
+            }
+            const lk = propName.toLowerCase();
+            if (_SCALAR_ITEM_FIELDS.has(lk) && item[lk] !== undefined && item[lk] !== null && typeof item[lk] === 'number') {
+                return item[lk];
+            }
+            if (_hasOwn(item.meta, propName) && item.meta[propName] !== undefined) {
+                const s = String(item.meta[propName]).trim();
+                const v = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s) ? Number(s) : NaN;
+                return Number.isFinite(v) ? v : null;
+            }
+            return null;
+        }
+
+        function _discreteTierLabels(propName, data) {
+            if (!propName) return null;
+            const labels = new Map();
+            for (const d of data) {
+                if (!_hasOwnMetaVal(d.meta, propName)) continue;
+                const raw = String(d.meta[propName]).trim();
+                if (!_DISC_TIER_RE.test(raw)) continue;
+                const num = getCompoundValue(d, propName);
+                if (num !== null && !isNaN(num) && !labels.has(num)) {
+                    labels.set(num, raw.replace(/\s*\(.*\)$/, '').trim());
+                }
+            }
+            return labels.size > 0 ? labels : null;
+        }
+
+        function _formatAxisTick(val, tierLabels) {
+            if (tierLabels && tierLabels.has(val)) {
+                return tierLabels.get(val);
+            }
+            return Math.abs(val) >= 100 ? val.toFixed(0) : (Math.abs(val) >= 10 ? val.toFixed(1) : val.toFixed(2));
+        }
+
+        function renderScatterPlot(data) {
+            initScatterControls();
+            const countEl = document.getElementById("itemCount");
+            if (countEl) countEl.textContent = `Showing ${data.length} of ${rawData.length} compounds`;
+            const svg = document.getElementById("scatterSvg");
+            const xSel = document.getElementById("scatterXSelect");
+            const ySel = document.getElementById("scatterYSelect");
+            const cSel = document.getElementById("scatterColorSelect");
+            const titleEl = document.getElementById("scatterTitle");
+            if (!svg || !xSel || !ySel) return;
+
+            const xProp = xSel.value || "MW";
+            const yProp = ySel.value || "cLogP";
+            const cProp = cSel ? cSel.value : "Ro5_Violations";
+
+            if (titleEl) {
+                titleEl.textContent = `Structure-Activity Relationship (SAR) Landscape: ${yProp} vs. ${xProp}`;
+            }
+
+            const discX = _discreteTierLabels(xProp, data);
+            const discY = _discreteTierLabels(yProp, data);
+
+            const validPoints = data.map(item => {
+                const vx = getCompoundValue(item, xProp);
+                const vy = getCompoundValue(item, yProp);
+                const vc = getCompoundValue(item, cProp);
+                return { item, x: vx, y: vy, c: vc };
+            }).filter(p => p.x !== null && !isNaN(p.x) && p.y !== null && !isNaN(p.y));
+
+            if (validPoints.length === 0) {
+                const emptyMsg = data.length === 0
+                    ? "No matching compounds found."
+                    : "No compounds with numerical values for selected axes";
+                svg.innerHTML = `<text x="400" y="240" text-anchor="middle" fill="var(--text-secondary)" font-size="14">${emptyMsg}</text>`;
+                return;
+            }
+
+            const padL = 65, padR = 40, padT = 30, padB = 55;
+            const w = 800, h = 480;
+            const pw = w - padL - padR, ph = h - padT - padB;
+
+            let minX = Math.min(...validPoints.map(p => p.x));
+            let maxX = Math.max(...validPoints.map(p => p.x));
+            let minY = Math.min(...validPoints.map(p => p.y));
+            let maxY = Math.max(...validPoints.map(p => p.y));
+
+            if (minX === maxX) { minX -= 1; maxX += 1; }
+            if (minY === maxY) { minY -= 1; maxY += 1; }
+
+            const spanX = maxX - minX;
+            const spanY = maxY - minY;
+            const plotMinX = minX - 0.05 * spanX;
+            const plotMaxX = maxX + 0.05 * spanX;
+            const plotMinY = minY - 0.05 * spanY;
+            const plotMaxY = maxY + 0.05 * spanY;
+
+            const xRange = plotMaxX - plotMinX;
+            const yRange = plotMaxY - plotMinY;
+
+            const scaleX = (val) => padL + ((val - plotMinX) / xRange) * pw;
+            const scaleY = (val) => padT + ph - ((val - plotMinY) / yRange) * ph;
+
+            let s = '';
+
+            // Gridlines & Ticks
+            s += '<g stroke="rgba(127,127,127,0.15)" stroke-width="1">';
+            const xTicks = discX
+                ? Array.from(discX.keys()).sort((a, b) => a - b)
+                : [0, 1, 2, 3, 4, 5].map(i => plotMinX + (i / 5.0) * xRange);
+            xTicks.forEach(tickXVal => {
+                if (tickXVal < plotMinX || tickXVal > plotMaxX) return;
+                const px = scaleX(tickXVal);
+                s += `<line x1="${px}" y1="${padT}" x2="${px}" y2="${padT + ph}" />`;
+                const labelX = escapeHtmlAttr(_formatAxisTick(tickXVal, discX));
+                s += `<text x="${px}" y="${padT + ph + 18}" font-size="11" fill="var(--text-secondary)" text-anchor="middle">${labelX}</text>`;
+            });
+            const yTicks = discY
+                ? Array.from(discY.keys()).sort((a, b) => a - b)
+                : [0, 1, 2, 3, 4, 5].map(i => plotMinY + (i / 5.0) * yRange);
+            yTicks.forEach(tickYVal => {
+                if (tickYVal < plotMinY || tickYVal > plotMaxY) return;
+                const py = scaleY(tickYVal);
+                s += `<line x1="${padL}" y1="${py}" x2="${padL + pw}" y2="${py}" />`;
+                const labelY = escapeHtmlAttr(_formatAxisTick(tickYVal, discY));
+                s += `<text x="${padL - 10}" y="${py + 4}" font-size="11" fill="var(--text-secondary)" text-anchor="end">${labelY}</text>`;
+            });
+            s += '</g>';
+
+            // Ro5 Sweet Spot Box only if MW vs cLogP is selected
+            const isMwX = /^MW$/i.test(xProp);
+            const isLogpY = /^cLogP$|^LogP$/i.test(yProp);
+            if (isMwX && isLogpY) {
+                const sweetX1 = Math.max(scaleX(Math.max(plotMinX, 0)), padL);
+                const sweetX2 = Math.min(scaleX(500), padL + pw);
+                const sweetY1 = Math.max(scaleY(5.0), padT);
+                const sweetY2 = Math.min(scaleY(0.0), padT + ph);
+                if (sweetX2 > sweetX1 && sweetY2 > sweetY1) {
+                    s += `<rect x="${sweetX1}" y="${sweetY1}" width="${sweetX2 - sweetX1}" height="${sweetY2 - sweetY1}" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.35)" stroke-width="1.5" rx="6" />`;
+                    s += `<text x="${sweetX1 + 10}" y="${sweetY1 + 18}" font-size="11" font-weight="600" fill="var(--badge-green-txt)">Lipinski Ro5 Sweet Spot</text>`;
+                }
+            }
+
+            // Axes
+            s += `<line x1="${padL}" y1="${padT + ph}" x2="${padL + pw}" y2="${padT + ph}" stroke="var(--border-card)" stroke-width="1.5" />`;
+            s += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="var(--border-card)" stroke-width="1.5" />`;
+            s += `<text x="${padL + pw / 2}" y="${h - 12}" font-size="12" font-weight="600" fill="var(--text-primary)" text-anchor="middle">${escapeHtmlAttr(xProp)}</text>`;
+            s += `<text x="18" y="${padT + ph / 2}" font-size="12" font-weight="600" fill="var(--text-primary)" text-anchor="middle" transform="rotate(-90 18 ${padT + ph/2})">${escapeHtmlAttr(yProp)}</text>`;
+
+            // Min/Max for color interpolation
+            const cVals = validPoints.map(p => p.c).filter(v => v !== null && !isNaN(v));
+            const minC = cVals.length > 0 ? Math.min(...cVals) : 0;
+            const maxC = cVals.length > 0 ? Math.max(...cVals) : 1;
+            const spanC = (maxC - minC) || 1.0;
+
+            // Data Points
+            validPoints.forEach(p => {
+                const cx = scaleX(p.x);
+                const cy = scaleY(p.y);
+                let color = "#4f46e5";
+
+                if (/ro5_violations/i.test(cProp)) {
+                    if (p.c === 0) color = "#10b981";
+                    else if (p.c === 1) color = "#f59e0b";
+                    else color = "#f43f5e";
+                } else if (p.c !== null && !isNaN(p.c)) {
+                    const frac = Math.max(0, Math.min(1, (p.c - minC) / spanC));
+                    const r = Math.round(79 + frac * (16 - 79));
+                    const g = Math.round(70 + frac * (185 - 70));
+                    const b = Math.round(229 + frac * (129 - 229));
+                    color = `rgb(${r},${g},${b})`;
+                }
+
+                s += `<circle class="scatter-dot" cx="${cx}" cy="${cy}" r="6" fill="${color}" stroke="#ffffff" stroke-width="1.5"
+                    data-idx="${p.item.idx}"
+                    onclick="openModal(${p.item.idx})"
+                    onmousemove="showScatterTooltip(event, ${p.item.idx})"
+                    onmouseleave="hideScatterTooltip()" />`;
+            });
+
+            svg.innerHTML = s;
+        }
+
+        function showScatterTooltip(e, idx) {
+            const item = currentData.find(d => d.idx === idx);
+            if (!item) return;
+            const xName = document.getElementById("scatterXSelect")?.value || "MW";
+            const yName = document.getElementById("scatterYSelect")?.value || "cLogP";
+            const cName = document.getElementById("scatterColorSelect")?.value || "";
+            const xVal = getCompoundValue(item, xName);
+            const yVal = getCompoundValue(item, yName);
+            const cVal = cName ? getCompoundValue(item, cName) : null;
+            const tooltip = document.getElementById("scatterTooltip");
+            const rect = document.getElementById("scatterContainer").getBoundingClientRect();
+
+            const formatPropVal = (pName, v) => {
+                if (_hasOwnMetaVal(item.meta, pName) && isNaN(Number(item.meta[pName]))) {
+                    return escapeHtmlAttr(item.meta[pName]);
+                }
+                return (v !== null && v !== undefined && !isNaN(v)) ? (Math.abs(v) >= 100 ? v.toFixed(1) : v.toFixed(3)) : 'N/A';
+            };
+            let colorRow = '';
+            if (cName && cName !== xName && cName !== yName && cVal !== null && cVal !== undefined) {
+                colorRow = `<br><b>${escapeHtmlAttr(cName)}:</b> ${formatPropVal(cName, cVal)}`;
+            }
+
+            tooltip.innerHTML = `<b>${escapeHtmlAttr(item.id)}</b><br><b>${escapeHtmlAttr(xName)}:</b> ${formatPropVal(xName, xVal)}<br><b>${escapeHtmlAttr(yName)}:</b> ${formatPropVal(yName, yVal)}${colorRow}`;
+            tooltip.style.left = `${e.clientX - rect.left + 14}px`;
+            tooltip.style.top = `${e.clientY - rect.top + 14}px`;
+            tooltip.style.opacity = "1";
+        }
+
+        function hideScatterTooltip() {
+            const tooltip = document.getElementById("scatterTooltip");
+            tooltip.style.opacity = "0";
+        }
+
+        const _UNSCOPED_META_SKIP = new Set([
+            'ROMol', 'svg_data', '_potency_sort_score', 'all_endpoints',
+            'MW', 'cLogP', 'TPSA', 'HBD', 'HBA', 'RotB', 'Fsp3', 'QED',
+            'CNS_MPO', 'Ro5_Violations'
+        ]);
+        const _ID_LIKE_META_RE = /(?:^|[^a-z0-9])(?:id|cid|cas|year|example|peak|lot|batch)(?:[^a-z0-9]|$)/i;
+        const _PLAIN_NUM_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i;
+        const _INCHIKEY_QUERY_RE = /^[A-Z]{6,14}(?:-[A-Z]{1,10}(?:-[A-Z])?)?$/i;
+        const _OP_LIST = ['<=', '>=', '!=', '==', '=', '<', '>', ':'];
+        const _CONC_FACTOR_NM = Object.assign(Object.create(null), {
+            fm: 1e-6, pm: 1e-3, nm: 1, um: 1e3, 'µm': 1e3, 'μm': 1e3, mm: 1e6, m: 1e9
+        });
+
+        function _normConcUnitJs(u) {
+            if (u === null || u === undefined) return null;
+            const raw = String(u).trim();
+            if (!raw) return null;
+            if (raw.length === 1) return raw === 'M' ? 'm' : null;
+            const s = raw.toLowerCase()
+                .replace(/µ/g, 'μ')
+                .replace(/·/g, '.')
+                .replace(/−/g, '-')
+                .replace(/⁻¹/g, '-1');
+            if (s === 'molar') return 'm';
+            if (_CONC_FACTOR_NM[s] !== undefined) return s;
+            const mm = s.match(/^(f|p|n|u|μ|m)?mol(?:\s*(?:\/|[\s._])\s*l(?:\s*(?:\^?\s*-1|_1))?|l-1)$/);
+            if (mm) return (mm[1] || '') + 'm';
+            return null;
+        }
+
+        function _parseCensoredCellJs(sv) {
+            const m = String(sv ?? '').trim().match(/^(<=|>=|[<>≤≥])\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*(.+))?$/);
+            if (!m) return null;
+            const rawBound = Number(m[2]);
+            if (isNaN(rawBound)) return null;
+            const unitRaw = (m[3] || '').trim();
+            if (!unitRaw) return { op: m[1], bound: rawBound, concUnit: null };
+            const uLow = unitRaw.toLowerCase();
+            if (uLow === 'da' || uLow === 'g/mol') return { op: m[1], bound: rawBound, concUnit: null };
+            const cu = _normConcUnitJs(unitRaw);
+            return cu !== null ? { op: m[1], bound: rawBound, concUnit: cu } : null;
+        }
+
+        function _isConcStringCellJs(sv) {
+            if (_DISC_TIER_CELL_RE.test(sv)) return false;
+            const s = String(sv ?? '').trim().replace(/(\d),(?=\d{3}\b)/g, '$1');
+            const mSingle = s.match(/^[<>≤≥~=]*\s*[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?\s*(.+)$/);
+            if (mSingle && _normConcUnitJs(mSingle[1]) !== null) return true;
+            const mRng = s.match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?(?:\s*((?:f|p|n|u|µ|μ|m)?mol(?:\s*(?:\/|\s|[._·])\s*l(?:\s*(?:\^?\s*[-−]1|⁻¹)|_1)?|l[-−]1)|molar|fm|pm|nm|um|µm|μm|mm|M))?\s*(?:[-–—]|\bto\b)\s*(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?\s*(.+)$/i);
+            return Boolean(mRng && _normConcUnitJs(mRng[2]) !== null && (!mRng[1] || _normConcUnitJs(mRng[1]) !== null));
+        }
+
+        function _normalizePotencyColTokensJs(s) {
+            return String(s ?? '').replace(
+                /(^|[^a-z0-9])(p?(?:ic|ec|ac|gi))[\s_-]?50(?![a-z0-9])/gi,
+                (_, pre, tok) => pre + tok + '50'
+            );
+        }
+
+        function _splitFieldTokens(s) {
+            const prepped = _normalizePotencyColTokensJs(String(s ?? '').toLowerCase());
+            return prepped.split(/[^a-z0-9]+/).filter(Boolean);
+        }
+
+        function _colUnitFactorNm(colName) {
+            const norm = _normalizePotencyColTokensJs(colName);
+            const re = /(?:^|[^a-z0-9µμ]|(?:ic50|ki|kd|ec50|ac50|gi50|mic))((?:f|p|n|u|µ|μ|m)?mol(?:\s*(?:\/|\s|[._·])\s*l(?:\s*(?:\^?\s*[-−]1|⁻¹)|_1)?|l[-−]1)|molar|fm|pm|nm|um|µm|μm|mm|M)(?=[^a-z0-9]|$)/gi;
+            const allUnits = [];
+            const readoutUnits = [];
+            let m;
+            while ((m = re.exec(norm)) !== null) {
+                const rawTok = m[1];
+                const uStart = m.index + m[0].length - rawTok.length;
+                const prefix = norm.slice(0, uStart);
+                if (rawTok.length === 1) {
+                    const prevCh = uStart > 0 ? norm[uStart - 1] : '';
+                    const hasPotPre = /(?:^|[^a-z0-9])(?:p?(?:ic|ec|ac|gi)50|ki|kd|mic|potency|activity|affinity|conc\w*|value)(?:[^a-z0-9]|$)/i.test(prefix);
+                    if (
+                        rawTok !== 'M' ||
+                        !prevCh ||
+                        /[a-z0-9µμ]/i.test(prevCh) ||
+                        !('([{'.includes(prevCh) || !norm.slice(uStart + 1).trim() || hasPotPre)
+                    ) continue;
+                }
+                const unit = _normConcUnitJs(rawTok);
+                if (!unit) continue;
+                allUnits.push(unit);
+                if (!/(?:^|[^a-z0-9<>≤≥.=])\d+(?:\.\d+)?[\s_]*$/i.test(prefix)) {
+                    readoutUnits.push(unit);
+                }
+            }
+            const chosen = readoutUnits.length > 0
+                ? readoutUnits[readoutUnits.length - 1]
+                : (allUnits.length > 0 ? allUnits[allUnits.length - 1] : null);
+            return chosen ? (_CONC_FACTOR_NM[chosen] || 1) : 1;
+        }
+
+        function _isFieldIdent(s) {
+            return Boolean(
+                s &&
+                /^[a-zA-Z0-9][a-zA-Z0-9_.'-]*$/.test(s) &&
+                /[a-zA-Z]/.test(s) &&
+                !/^[+-]?(?:\d+\.?\d*|\.\d+)e[+-]?\d+$/i.test(s)
+            );
+        }
+
+        let _schemaCacheRef = null;
+        let _schemaCacheLen = -1;
+        let _schemaCache = null;
+
+        function _getSchemaIndex() {
+            if (_schemaCache && _schemaCacheRef === rawData && _schemaCacheLen === rawData.length) {
+                return _schemaCache;
+            }
+            const metaCols = new Set();
+            const propCols = new Set();
+            const numericMetaSeen = new Set();
+            const censoredMetaSeen = new Set();
+            const concStrMetaSeen = new Set();
+            const tierMetaSeen = new Set();
+            const boolStats = new Map();
+            let hasContinuousPotency = false;
+
+            for (const item of rawData) {
+                const dispIsDisc = item.potency_display && _DISC_POTENCY_DISP_RE.test(item.potency_display);
+                if (!dispIsDisc && typeof item.potency_score === 'number' && !isNaN(item.potency_score)) {
+                    hasContinuousPotency = true;
+                }
+                if (item.props) {
+                    for (const k of Object.keys(item.props)) {
+                        const v = item.props[k];
+                        if (typeof v === 'number' && !isNaN(v)) propCols.add(k);
+                    }
+                }
+                if (item.meta) {
+                    for (const k of Object.keys(item.meta)) {
+                        if (k === 'ROMol' || k === 'svg_data' || k === '_potency_sort_score' || k === 'all_endpoints') continue;
+                        metaCols.add(k);
+                        const rawV = item.meta[k];
+                        if (rawV === null || rawV === undefined || rawV === '') continue;
+                        const sv = String(rawV).trim();
+                        if (!sv) continue;
+                        if (_PLAIN_NUM_RE.test(sv)) numericMetaSeen.add(k);
+                        if (_parseCensoredCellJs(sv) !== null) censoredMetaSeen.add(k);
+                        if (_isConcStringCellJs(sv)) concStrMetaSeen.add(k);
+                        if (_DISC_TIER_CELL_RE.test(sv) || /^(\+{1,6}|\*{1,6})$/.test(sv)) tierMetaSeen.add(k);
+                        if (/^(?:is|has)_[a-z0-9_]+$/i.test(k) && k.toLowerCase() !== 'name_is_ambiguous') {
+                            let st = boolStats.get(k);
+                            if (!st) { st = { total: 0, ok: true }; boolStats.set(k, st); }
+                            st.total += 1;
+                            if (!/^(?:true|false|0|1|yes|no)$/i.test(sv)) st.ok = false;
+                        }
+                    }
+                }
+            }
+
+            const allCols = Array.from(new Set([...metaCols, ...propCols]));
+            const colByNormMeta = new Map();
+            for (const c of allCols) {
+                const nm = _normMetaKey(c);
+                if (nm && !colByNormMeta.has(nm)) colByNormMeta.set(nm, c);
+            }
+            const colCompanionUnits = new Map();
+            const molarCompanionCols = new Set();
+            for (const c of allCols) {
+                const nm = _normMetaKey(c);
+                const unitNorms = (nm === 'activity_value' || nm === 'activity_bin' || nm === 'activity')
+                    ? ['activity_units', 'activity_unit', nm + '_units', nm + '_unit']
+                    : (nm === 'standard_value'
+                        ? ['standard_units', 'standard_unit', nm + '_units', nm + '_unit']
+                        : [nm + '_units', nm + '_unit']);
+                for (const un of unitNorms) {
+                    if (colByNormMeta.has(un)) {
+                        const uCol = colByNormMeta.get(un);
+                        colCompanionUnits.set(c, uCol);
+                        if (rawData.some(it => _hasOwnMetaVal(it.meta, uCol) && _normConcUnitJs(it.meta[uCol]) !== null)) {
+                            molarCompanionCols.add(c);
+                        }
+                        break;
+                    }
+                }
+            }
+            const exactByNorm = new Map();
+            const addExact = (normKey, col) => {
+                if (!normKey) return;
+                let arr = exactByNorm.get(normKey);
+                if (!arr) { arr = []; exactByNorm.set(normKey, arr); }
+                if (!arr.includes(col)) arr.push(col);
+            };
+
+            const boolTagsByCol = new Map();
+            const boolColsByTag = new Map();
+            for (const [col, st] of boolStats.entries()) {
+                if (st.total > 0 && st.ok) {
+                    const tag = col.replace(/^(?:is|has)_/i, '').toLowerCase();
+                    boolTagsByCol.set(col, tag);
+                    const normTag = _normFieldKey(tag);
+                    let arr = boolColsByTag.get(normTag);
+                    if (!arr) { arr = []; boolColsByTag.set(normTag, arr); }
+                    arr.push(col);
+                }
+            }
+
+            const tierCols = new Set();
+            const pScaleCols = new Set();
+            const concCols = new Set();
+            const concAsPCols = new Set();
+            const concColFactorNm = new Map();
+            const assayGroups = Object.assign(Object.create(null), {
+                pki: [], pic50: [], pkd: [], pec50: [], pchembl: [],
+                ic50: [], ki: [], kd: [], ec50: []
+            });
+
+            const candidateScaleCols = new Set([...propCols, ...censoredMetaSeen]);
+            for (const k of candidateScaleCols) {
+                if (tierMetaSeen.has(k) && !numericMetaSeen.has(k) && !concStrMetaSeen.has(k) && !censoredMetaSeen.has(k)) {
+                    tierCols.add(k);
+                    continue;
+                }
+                const normK = _normalizePotencyColTokensJs(k.toLowerCase());
+                if (normK.includes('%') || /(?:^|[^a-z0-9])(?:fold|ratio|selectivity|shift|pct|percent|emax)(?:[^a-z0-9]|$)/i.test(normK)) continue;
+                const hasConcSibling = ['_fM', '_fm', '_nM', '_nm', '_uM', '_um', '_pM', '_pm', '_mM', '_mm'].some(sfx => candidateScaleCols.has(k + sfx));
+                const hasPlainOrCensNum = !metaCols.has(k) || numericMetaSeen.has(k) || (censoredMetaSeen.has(k) && !propCols.has(k));
+                const explicitPName = /(?:^|[^a-z0-9])(?:p(?:ic|ec|ac|gi)50|pki|pkd|pmic|pchembl|pactivity|pact)(?:[^a-z0-9]|$)|(?:^|[^a-z0-9])log(?:10)?[^a-z0-9]*(?:1[^a-z0-9]+)?(?:(?:ic|ec|ac|gi)50|ki|kd|mic)(?:[^a-z0-9]|$)/i.test(normK);
+                const isConcAsP = !explicitPName && !numericMetaSeen.has(k) && propCols.has(k) && concStrMetaSeen.has(k) && /(?:^|[^a-z0-9])(?:ic50|ki|kd|ec50|ac50|gi50|mic|potency|activity)(?:[^a-z0-9]|$)/i.test(normK);
+                if (explicitPName || isConcAsP) {
+                    pScaleCols.add(k);
+                    if (isConcAsP) concAsPCols.add(k);
+                    for (const [pKey, baseKey] of [['pki', 'ki'], ['pic50', 'ic50'], ['pkd', 'kd'], ['pec50', 'ec50']]) {
+                        if (new RegExp(`(?:^|[^a-z0-9])(?:${pKey}|${baseKey})(?:[^a-z0-9]|$)`, 'i').test(normK)) {
+                            assayGroups[pKey].push(k);
+                        }
+                    }
+                    if (/(?:^|[^a-z0-9])pchembl/i.test(normK)) assayGroups.pchembl.push(k);
+                } else if (!hasConcSibling && hasPlainOrCensNum) {
+                    const normMetaK = _normMetaKey(k);
+                    const concUnitSfx = '(?:(?:f|p|n|u|µ|μ|m)?mol[ ._·/]*l(?:[ ._^-]*1|⁻¹)?|molar|fm|pm|nm|um|µm|μm|mm)';
+                    for (const cKey of ['ic50', 'ki', 'kd', 'ec50']) {
+                        if (new RegExp(`(?:^|[^a-z0-9])${cKey}(?:[^a-z0-9]|$|${concUnitSfx}(?:[^a-z0-9]|$))`, 'i').test(normK)) {
+                            concCols.add(k);
+                            concColFactorNm.set(k, _colUnitFactorNm(k));
+                            assayGroups[cKey].push(k);
+                        }
+                    }
+                    if (!concCols.has(k) && (
+                        normMetaK === 'activity_value' ||
+                        normMetaK === 'standard_value' ||
+                        new RegExp(`(?:^|[^a-z0-9])(?:ac50|gi50|mic)(?:[^a-z0-9]|$|${concUnitSfx}(?:[^a-z0-9]|$))`, 'i').test(normK)
+                    )) {
+                        concCols.add(k);
+                        concColFactorNm.set(k, _colUnitFactorNm(k));
+                    }
+                }
+            }
+
+            const colTokensMap = new Map();
+            const numericOnlyCols = new Set();
+            for (const k of allCols) {
+                addExact(_normFieldKey(k), k);
+                addExact(_normFieldKey(_formatMetaKey(k)), k);
+                colTokensMap.set(k, _splitFieldTokens(k));
+                if (propCols.has(k) && numericMetaSeen.has(k) && !_ID_LIKE_META_RE.test(k) && !boolTagsByCol.has(k)) {
+                    numericOnlyCols.add(k);
+                }
+            }
+
+            _schemaCacheRef = rawData;
+            _schemaCacheLen = rawData.length;
+            _schemaCache = {
+                allCols, propCols, metaCols, exactByNorm,
+                boolTagsByCol, boolColsByTag, colCompanionUnits, molarCompanionCols,
+                tierCols, pScaleCols, concCols, concAsPCols, concColFactorNm, assayGroups,
+                colTokensMap, numericOnlyCols, censoredMetaSeen, hasContinuousPotency
+            };
+            return _schemaCache;
+        }
+
+        const _BUILTIN_FIELDS = (() => {
+            const map = Object.create(null);
+            const add = (names, spec) => { for (const n of names) map[n] = spec; };
+            add(['id', 'name', 'compound', 'title'], { kind: 'id' });
+            add(['smiles', 'canonicalsmiles', 'smi', 'structure'], { kind: 'smiles' });
+            add(['mw', 'molwt', 'molecularweight'], { kind: 'item_num', key: 'mw', unitType: 'mw' });
+            add(['clogp', 'logp'], { kind: 'item_num', key: 'clogp' });
+            add(['tpsa', 'psa'], { kind: 'item_num', key: 'tpsa' });
+            add(['hbd', 'donors', 'hbonddonors'], { kind: 'item_num', key: 'hbd' });
+            add(['hba', 'acceptors', 'hbondacceptors'], { kind: 'item_num', key: 'hba' });
+            add(['rotb', 'rotbonds', 'rotatablebonds'], { kind: 'item_num', key: 'rotb' });
+            add(['fsp3', 'csp3', 'fractioncsp3'], { kind: 'item_num', key: 'fsp3' });
+            add(['qed'], { kind: 'item_num', key: 'qed' });
+            add(['mpo', 'cnsmpo'], { kind: 'item_num', key: 'cns_mpo' });
+            add(['ro5', 'ro5violations', 'lipinski', 'violations'], { kind: 'ro5' });
+            add(['pains', 'painsstatus', 'brenk', 'alert', 'alerts'], { kind: 'pains' });
+            add(['potency'], { kind: 'potency' });
+            return map;
+        })();
+
+        function _resolveFieldSpec(rawField, schema) {
+            if (!_isFieldIdent(rawField)) return null;
+            const norm = _normFieldKey(rawField);
+            if (!norm) return null;
+
+            if (norm === 'inchikey' || norm === 'standardinchikey') {
+                const ikCols = schema.allCols.filter(_isInchikeyColKey);
+                return {
+                    kind: 'cols',
+                    cols: ikCols.length > 0 ? ikCols : ['inchikey', 'calculated_inchikey'],
+                    unitType: null,
+                    fieldHasUnit: false
+                };
+            }
+
+            if (norm === 'pact' || norm === 'pactivity') {
+                if (schema.exactByNorm.has(norm)) {
+                    const cols = schema.exactByNorm.get(norm);
+                    const acceptsConc = cols.some(c => schema.concCols.has(c) || schema.concAsPCols.has(c) || schema.pScaleCols.has(c));
+                    return { kind: 'cols', cols, unitType: acceptsConc ? 'conc' : null, wantsConc: false, wantsPScale: true, fieldHasUnit: false };
+                }
+                return _BUILTIN_FIELDS.potency;
+            }
+
+            if (_BUILTIN_FIELDS[norm]) return _BUILTIN_FIELDS[norm];
+
+            const fieldHasUnitToken = /(?:^|[^a-z0-9µμ]|(?:ic50|ki|kd|ec50|ac50|gi50|mic))(?:(?:f|p|n|u|µ|μ|m)?mol[._-]*l(?:[._-]*1)?|molar|fm|pm|nm|um|µm|μm|mm)(?:[^a-z0-9]|$)|_m$/i.test(rawField);
+
+            if (schema.assayGroups[norm]) {
+                const cols = schema.assayGroups[norm];
+                const isConc = (norm === 'ic50' || norm === 'ki' || norm === 'kd' || norm === 'ec50');
+                const pFallbackCols = isConc ? (schema.assayGroups['p' + norm] || []) : [];
+                const textCols = schema.exactByNorm.get(norm) || [];
+                if (cols.length > 0 || pFallbackCols.length > 0 || textCols.length === 0) {
+                    return {
+                        kind: 'assay',
+                        assayType: norm,
+                        cols,
+                        pFallbackCols,
+                        textCols,
+                        unitType: isConc ? 'conc' : null,
+                        fieldHasUnit: false
+                    };
+                }
+            }
+
+            if (schema.exactByNorm.has(norm)) {
+                const cols = schema.exactByNorm.get(norm);
+                const acceptsConc = cols.some(c => schema.concCols.has(c) || schema.concAsPCols.has(c) || schema.pScaleCols.has(c));
+                const wantsConcExact = cols.some(c => schema.concCols.has(c) || schema.concAsPCols.has(c));
+                return {
+                    kind: 'cols',
+                    cols,
+                    unitType: acceptsConc ? 'conc' : null,
+                    wantsConc: wantsConcExact,
+                    wantsPScale: !wantsConcExact && cols.some(c => schema.pScaleCols.has(c)),
+                    fieldHasUnit: fieldHasUnitToken
+                };
+            }
+
+            const qTokens = _splitFieldTokens(rawField);
+            if (qTokens.length === 0) return null;
+            if (qTokens.length === 1 && qTokens[0].length <= 2 && !schema.boolColsByTag.has(norm)) {
+                return null;
+            }
+
+            const wantsFold = qTokens.some(t => t === 'fold' || t === 'ratio' || t === 'selectivity' || t === 'shift');
+            const wantsConc = !wantsFold && qTokens.some(t => t === 'ic50' || t === 'ki' || t === 'kd' || t === 'ec50' || t === 'ac50' || t === 'gi50' || t === 'mic');
+            const wantsPScale = !wantsFold && qTokens.some(t =>
+                t === 'pki' || t === 'pic50' || t === 'pkd' || t === 'pec50' ||
+                t === 'pchembl' || t === 'pact' || t === 'pactivity'
+            );
+
+            const matchedCols = [];
+            if (schema.boolColsByTag.has(norm)) {
+                for (const bc of schema.boolColsByTag.get(norm)) matchedCols.push(bc);
+            }
+            for (const col of schema.allCols) {
+                if (wantsConc && !schema.concCols.has(col) && !schema.concAsPCols.has(col) && !schema.tierCols.has(col)) continue;
+                if (wantsPScale && !schema.pScaleCols.has(col)) continue;
+                const cToks = schema.colTokensMap.get(col) || [];
+                if (qTokens.every(qt => cToks.includes(qt))) {
+                    if (!matchedCols.includes(col)) matchedCols.push(col);
+                }
+            }
+
+            if (matchedCols.length > 0) {
+                const acceptsConc = wantsConc || matchedCols.some(c => schema.concCols.has(c) || schema.concAsPCols.has(c) || schema.pScaleCols.has(c));
+                return {
+                    kind: 'cols',
+                    cols: matchedCols,
+                    boolCols: schema.boolColsByTag.get(norm) || null,
+                    unitType: acceptsConc ? 'conc' : null,
+                    wantsConc,
+                    wantsPScale,
+                    fieldHasUnit: fieldHasUnitToken
+                };
+            }
+            return null;
+        }
+
+        function _scanQueryLexemes(input) {
+            const out = [];
+            const n = input.length;
+            let i = 0;
+            while (i < n) {
+                while (i < n && /\s/.test(input[i])) i++;
+                if (i >= n) break;
+                const start = i;
+                let text = '';
+                let unquotedChars = 0;
+                let firstCharQuoted = false;
+                let hasQuoted = false;
+                while (i < n && !/\s/.test(input[i])) {
+                    const ch = input[i];
+                    if (ch === '"') {
+                        if (i === start) firstCharQuoted = true;
+                        hasQuoted = true;
+                        const q = ch;
+                        i++;
+                        while (i < n && input[i] !== q) {
+                            if (input[i] === '\\' && i + 1 < n) {
+                                const nxt = input[i + 1];
+                                if (nxt === '\\' || (nxt === q && input.indexOf(q, i + 2) !== -1)) i++;
+                            }
+                            text += input[i];
+                            i++;
+                        }
+                        if (i < n && input[i] === q) i++;
+                    } else {
+                        text += ch;
+                        unquotedChars++;
+                        i++;
+                    }
+                }
+                const wholeQuoted = firstCharQuoted && unquotedChars === 0;
+                if (text.length > 0 || wholeQuoted) {
+                    out.push({ text, wholeQuoted, hasQuoted });
+                }
+            }
+            return out;
+        }
+
+        function _applyUnitMultiplier(val, unit, unitType) {
+            if (!unit) return val;
+            const rawU = String(unit).trim();
+            if (!rawU) return val;
+            const uLow = rawU.toLowerCase();
+            if (uLow === 'da' || uLow === 'g/mol') return unitType === 'conc' ? null : val;
+            const normU = _normConcUnitJs(rawU);
+            if (normU !== null) return unitType === 'conc' ? val * _CONC_FACTOR_NM[normU] : null;
+            return null;
+        }
+
+        function _parseNumericWithUnit(rhsStr, unitType) {
+            const s = String(rhsStr ?? '').trim();
+            const m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*(.+))?$/);
+            if (!m) return null;
+            const rawVal = Number(m[1]);
+            if (isNaN(rawVal)) return null;
+            const scaled = _applyUnitMultiplier(rawVal, m[2], unitType);
+            if (scaled === null) return null;
+            return { val: scaled, hasUnit: Boolean(m[2]), rawNum: m[1] };
+        }
+
+        function _parseRangeWithUnit(rhsStr, unitType) {
+            const parts = String(rhsStr ?? '').trim().split('..');
+            if (parts.length !== 2) return null;
+            const m1 = parts[0].trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*(.+))?$/);
+            const m2 = parts[1].trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(?:\s*(.+))?$/);
+            if (!m1 || !m2) return null;
+            const u2 = m2[2] || '';
+            const u1 = m1[2] || u2;
+            const v1 = _applyUnitMultiplier(Number(m1[1]), u1, unitType);
+            const v2 = _applyUnitMultiplier(Number(m2[1]), u2, unitType);
+            if (v1 === null || v2 === null || isNaN(v1) || isNaN(v2)) return null;
+            return { bounds: [Math.min(v1, v2), Math.max(v1, v2)], hasUnit: Boolean(u1 || u2) };
+        }
+
+        function _parseQueryBranches(rawQuery, schema) {
+            const lexemes = _scanQueryLexemes(rawQuery);
+            if (lexemes.length === 0) return [];
+
+            const rawBranches = [[]];
+            for (const lex of lexemes) {
+                if (!lex.wholeQuoted && (lex.text.toUpperCase() === 'OR' || lex.text === '||')) {
+                    if (rawBranches[rawBranches.length - 1].length > 0) rawBranches.push([]);
+                    continue;
+                }
+                rawBranches[rawBranches.length - 1].push(lex);
+            }
+
+            const isConj = (lx) => !lx.wholeQuoted && (lx.text.toUpperCase() === 'AND' || lx.text === '&&');
+            const canStitchUnit = (rhs) => _PLAIN_NUM_RE.test(rhs) || /\.\.[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(rhs);
+
+            const branches = [];
+            for (const bLex of rawBranches) {
+                if (bLex.length === 0) continue;
+                const clauses = [];
+                let i = 0;
+                while (i < bLex.length) {
+                    const cur = bLex[i];
+                    if (isConj(cur)) { i++; continue; }
+                    if (cur.wholeQuoted) {
+                        if (cur.text) clauses.push({ type: 'text', raw: cur.text, lower: cur.text.toLowerCase(), wholeQuoted: true, negate: false });
+                        i++;
+                        continue;
+                    }
+                    if (cur.text === '-' || cur.text === '!' || _OP_LIST.includes(cur.text)) {
+                        i++;
+                        continue;
+                    }
+
+                    let rawTok = cur.text;
+                    let negate = false;
+                    if ((rawTok.startsWith('-') && rawTok.length > 1 && !/^-\d/.test(rawTok) && !/^-\.\d/.test(rawTok)) ||
+                        (rawTok.startsWith('!') && rawTok.length > 1 && !rawTok.startsWith('!='))) {
+                        negate = true;
+                        rawTok = rawTok.slice(1);
+                    }
+
+                    if (i + 1 < bLex.length && !bLex[i + 1].wholeQuoted && !isConj(bLex[i + 1])) {
+                        const lw0 = rawTok.toLowerCase();
+                        const lw1 = bLex[i + 1].text.toLowerCase();
+                        if ((lw0 === 'pains' || lw0 === 'brenk') && (lw1 === 'clean' || lw1 === 'pass' || lw1 === 'alert' || lw1 === 'alerts' || lw1 === 'fail')) {
+                            clauses.push({ type: 'field', spec: _BUILTIN_FIELDS.pains, rawField: lw0, op: ':', rhs: lw1, rhsQuoted: false, negate });
+                            i += 2;
+                            continue;
+                        }
+                        if ((lw0 === 'ro5' || lw0 === 'lipinski') && (lw1 === 'pass' || lw1 === 'clean' || lw1 === 'fail' || lw1 === 'viol' || lw1 === 'alert')) {
+                            clauses.push({ type: 'field', spec: _BUILTIN_FIELDS.ro5, rawField: lw0, op: ':', rhs: lw1, rhsQuoted: false, negate });
+                            i += 2;
+                            continue;
+                        }
+                        if (lw0 === 'col' && /^\d+$/.test(lw1) && !(i + 2 < bLex.length && !bLex[i + 2].wholeQuoted && _OP_LIST.some(op => bLex[i + 2].text === op || bLex[i + 2].text.startsWith(op)))) {
+                            clauses.push({ type: 'text', raw: `${rawTok} ${bLex[i + 1].text}`, lower: `col ${lw1}`, wholeQuoted: false, negate });
+                            i += 2;
+                            continue;
+                        }
+                    }
+
+                    let candLhs = null, candOp = null, candRhs = '', candQuoted = false, advance = 1;
+                    let opPos = -1;
+                    for (const op of _OP_LIST) {
+                        const idx = rawTok.indexOf(op);
+                        if (idx > 0 && (opPos === -1 || idx < opPos || (idx === opPos && op.length > candOp.length))) {
+                            opPos = idx;
+                            candOp = op;
+                        }
+                    }
+                    if (opPos > 0) {
+                        const looksSmilesDoubleBond = !cur.hasQuoted && candOp === '=' && (rawTok.indexOf('=', opPos + 1) !== -1 || /[()\[\]#\/\\@]/.test(rawTok));
+                        if (!looksSmilesDoubleBond) {
+                            candLhs = rawTok.slice(0, opPos);
+                            candRhs = rawTok.slice(opPos + candOp.length);
+                            candQuoted = cur.hasQuoted;
+                            if (candRhs === '' && i + 1 < bLex.length && !isConj(bLex[i + 1])) {
+                                const specTry = _resolveFieldSpec(candLhs, schema);
+                                if (specTry || (candOp !== ':' && _isFieldIdent(candLhs))) {
+                                    candRhs = bLex[i + 1].text;
+                                    candQuoted = bLex[i + 1].wholeQuoted || bLex[i + 1].hasQuoted;
+                                    advance = 2;
+                                }
+                            }
+                        } else {
+                            candOp = null;
+                        }
+                    } else if (i + 1 < bLex.length && !bLex[i + 1].wholeQuoted && !isConj(bLex[i + 1]) && _isFieldIdent(rawTok)) {
+                        const nextTxt = bLex[i + 1].text;
+                        const matchedOp = _OP_LIST.find(op => nextTxt === op || nextTxt.startsWith(op));
+                        if (matchedOp) {
+                            candLhs = rawTok;
+                            candOp = matchedOp;
+                            if (nextTxt === matchedOp) {
+                                advance = 2;
+                                if (i + 2 < bLex.length && !isConj(bLex[i + 2])) {
+                                    candRhs = bLex[i + 2].text;
+                                    candQuoted = bLex[i + 2].wholeQuoted || bLex[i + 2].hasQuoted;
+                                    advance = 3;
+                                }
+                            } else {
+                                candRhs = nextTxt.slice(matchedOp.length);
+                                candQuoted = bLex[i + 1].hasQuoted;
+                                advance = 2;
+                            }
+                        }
+                    }
+
+                    if (candLhs && candOp && _isFieldIdent(candLhs)) {
+                        const spec = _resolveFieldSpec(candLhs, schema);
+                        if (candRhs === '') {
+                            if (spec || candOp === ':') {
+                                i += advance;
+                                continue;
+                            }
+                        } else {
+                            let rhsFull = candRhs;
+                            let advFull = advance;
+                            const isUnitLex = (t) => _normConcUnitJs(t) !== null || /^(?:da|g\/mol)$/i.test(t);
+                            if (!candQuoted && i + advFull < bLex.length && !bLex[i + advFull].wholeQuoted &&
+                                isUnitLex(bLex[i + advFull].text) && canStitchUnit(rhsFull)) {
+                                rhsFull += ' ' + bLex[i + advFull].text;
+                                advFull += 1;
+                            }
+                            const uType = spec ? spec.unitType : (/(?:ic50|ki|kd|ec50)/i.test(candLhs) ? 'conc' : null);
+                            const rhsLooksNumOrRange = (
+                                _parseNumericWithUnit(rhsFull, uType) !== null ||
+                                _parseRangeWithUnit(rhsFull, uType) !== null
+                            );
+                            const validUnknownNumCmp = !spec && candOp !== ':' && candOp !== '=' && candOp !== '==' && rhsLooksNumOrRange && _isFieldIdent(candLhs);
+                            if (spec || validUnknownNumCmp) {
+                                clauses.push({ type: 'field', spec, rawField: candLhs, op: candOp, rhs: rhsFull, rhsQuoted: candQuoted, negate });
+                                i += advFull;
+                                continue;
+                            }
+                        }
+                    }
+
+                    clauses.push({ type: 'text', raw: rawTok, lower: rawTok.toLowerCase(), wholeQuoted: false, negate });
+                    i++;
+                }
+                if (clauses.length > 0) branches.push(clauses);
+            }
+            return branches;
+        }
+
+        function _compareNum(val, op, target, rhsRaw = '', tol = 1e-6) {
+            if (val === null || val === undefined || typeof val !== 'number' || isNaN(val)) return false;
+            if (op === '<') return val < target;
+            if (op === '<=') return val <= target + tol;
+            if (op === '>') return val > target;
+            if (op === '>=') return val >= target - tol;
+            if (op === ':' && rhsRaw && /^[+-]?\d+\.\d+$/.test(rhsRaw)) {
+                if (Math.abs(val - target) <= tol) return true;
+                const normRhs = rhsRaw.startsWith('+') ? rhsRaw.slice(1) : rhsRaw;
+                return String(val).startsWith(normRhs);
+            }
+            if (op === '=' || op === '==' || op === ':') return Math.abs(val - target) <= tol;
+            if (op === '!=') return Math.abs(val - target) > tol;
+            return false;
+        }
+
+        function _matchNumOrRange(val, op, numInfo, rangeInfo, rhsRaw = '') {
+            if (val === null || val === undefined || typeof val !== 'number' || isNaN(val)) return false;
+            if (rangeInfo) {
+                const inRange = val >= rangeInfo.bounds[0] - 1e-6 && val <= rangeInfo.bounds[1] + 1e-6;
+                return op === '!=' ? !inRange : inRange;
+            }
+            return numInfo !== null && _compareNum(val, op, numInfo.val, rhsRaw);
+        }
+
+        function _evalConcOnPScale(pVal, op, numInfo, rangeInfo) {
+            if (pVal === null || pVal === undefined || typeof pVal !== 'number' || isNaN(pVal)) return false;
+            const tol = 1.5e-3;
+            if (rangeInfo) {
+                const [loNm, hiNm] = rangeInfo.bounds;
+                if (hiNm <= 0) return op === '!=';
+                const pMin = 9 - Math.log10(hiNm);
+                const pMax = loNm > 0 ? (9 - Math.log10(loNm)) : Infinity;
+                const inRange = pVal >= pMin - tol && pVal <= pMax + tol;
+                return op === '!=' ? !inRange : inRange;
+            }
+            if (!numInfo) return false;
+            const cNm = numInfo.val;
+            if (cNm <= 0) return op === '>' || op === '>=' || op === '!=';
+            const pTarget = 9 - Math.log10(cNm);
+            if (op === '<') return pVal > pTarget;
+            if (op === '<=') return pVal >= pTarget - tol;
+            if (op === '>') return pVal < pTarget;
+            if (op === '>=') return pVal <= pTarget + tol;
+            if (op === '!=') return Math.abs(pVal - pTarget) > tol;
+            return Math.abs(pVal - pTarget) <= tol;
+        }
+
+        function _parseBoolLiteral(s) {
+            const lw = String(s ?? '').trim().toLowerCase();
+            if (lw === 'true' || lw === 'yes') return true;
+            if (lw === 'false' || lw === 'no') return false;
+            return null;
+        }
+
+        function _evalCensoredInterval(isUpper, cStrict, boundVal, effOp, numInfo, rangeInfo) {
+            const tol = 1e-6;
+            if (rangeInfo) {
+                if (effOp !== '!=') return false;
+                const [lo, hi] = rangeInfo.bounds;
+                return isUpper
+                    ? (cStrict ? boundVal <= lo + tol : boundVal < lo - tol)
+                    : (cStrict ? boundVal >= hi - tol : boundVal > hi + tol);
+            }
+            if (!numInfo) return false;
+            const target = numInfo.val;
+            if (isUpper) {
+                if (effOp === '<') return cStrict ? boundVal <= target + tol : boundVal < target - tol;
+                if (effOp === '<=') return boundVal <= target + tol;
+                if (effOp === '!=') return cStrict ? boundVal <= target + tol : boundVal < target - tol;
+                return false;
+            }
+            if (effOp === '>') return cStrict ? boundVal >= target - tol : boundVal > target + tol;
+            if (effOp === '>=') return boundVal >= target - tol;
+            if (effOp === '!=') return cStrict ? boundVal >= target - tol : boundVal > target + tol;
+            return false;
+        }
+
+        function _evalFieldClause(item, clause, schema) {
+            const { spec, op, rhs, rhsQuoted } = clause;
+            if (!spec) return false;
+            const rhsTrim = String(rhs ?? '').trim();
+            const rhsLower = rhsTrim.toLowerCase();
+
+            const rangeInfo = _parseRangeWithUnit(rhsTrim, spec.unitType);
+            const numInfo = rangeInfo ? null : _parseNumericWithUnit(rhsTrim, spec.unitType);
+            const hasExplicitUnit = Boolean((rangeInfo && rangeInfo.hasUnit) || (numInfo && numInfo.hasUnit));
+            const isIneqOp = (op === '<' || op === '<=' || op === '>' || op === '>=');
+
+            if (spec.kind === 'id') {
+                const candidates = [item.id];
+                const seenCols = new Set();
+                const pushCol = (ck) => {
+                    if (!_hasOwn(item.meta, ck) || seenCols.has(ck)) return;
+                    seenCols.add(ck);
+                    const mv = item.meta[ck];
+                    if (mv !== null && mv !== undefined && mv !== '') candidates.push(String(mv));
+                };
+                const exactCols = schema.exactByNorm.get(_normFieldKey(clause.rawField)) || [];
+                for (const ck of exactCols) pushCol(ck);
+                if (item.meta) {
+                    for (const ck of Object.keys(item.meta)) {
+                        if (/(?:^|[\W_])(?:id|name|title|compound|synonyms?)(?:$|[\W_])/i.test(ck) && !/(?:^|[\W_])ambiguous(?:$|[\W_])/i.test(ck)) {
+                            pushCol(ck);
+                        }
+                    }
+                }
+                if (op === '=' || op === '==') return candidates.some(c => String(c ?? '').toLowerCase() === rhsLower);
+                if (op === '!=') return candidates.every(c => String(c ?? '').toLowerCase() !== rhsLower);
+                return candidates.some(c => _textMatchesToken(String(c ?? '').toLowerCase(), rhsLower, Boolean(rhsQuoted)));
+            }
+
+            if (spec.kind === 'smiles') {
+                const smi = String(item.smiles ?? '');
+                const matched = rhsTrim.length === 1 && /[A-Z]/.test(rhsTrim)
+                    ? new RegExp(rhsTrim.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![a-z])').test(smi)
+                    : smi.includes(rhsTrim);
+                return op === '!=' ? !matched : matched;
+            }
+
+            if (spec.kind === 'item_num') {
+                return _matchNumOrRange(item[spec.key], op, numInfo, rangeInfo, rhsTrim);
+            }
+
+            if (spec.kind === 'ro5') {
+                const v = item.ro5_violations;
+                if (rangeInfo || numInfo) return _matchNumOrRange(v, op, numInfo, rangeInfo, rhsTrim);
+                if (rhsLower === 'pass' || rhsLower === 'clean' || rhsLower === 'ok' || rhsLower === 'true') {
+                    return op === '!=' ? (v !== 0) : (v === 0);
+                }
+                if (rhsLower === 'fail' || rhsLower === 'alert' || rhsLower === 'viol' || rhsLower === 'false') {
+                    return op === '!=' ? (v === 0) : (v !== null && v !== undefined && v > 0);
+                }
+                const badgeTxt = v === 0 ? 'ro5 pass' : (v != null ? `ro5: ${v} viol` : '');
+                const matched = badgeTxt.includes(rhsLower);
+                return op === '!=' ? !matched : matched;
+            }
+
+            if (spec.kind === 'pains') {
+                const lowP = String(item.pains ?? 'Clean').toLowerCase();
+                const isClean = lowP.includes('clean');
+                if (rhsLower === 'clean' || rhsLower === 'pass' || rhsLower === 'none' || rhsLower === 'false') {
+                    return op === '!=' ? !isClean : isClean;
+                }
+                if (rhsLower === 'alert' || rhsLower === 'alerts' || rhsLower === 'fail' || rhsLower === 'true') {
+                    return op === '!=' ? isClean : !isClean;
+                }
+                const matched = lowP.includes(rhsLower);
+                return op === '!=' ? !matched : matched;
+            }
+
+            if (spec.kind === 'potency') {
+                const pVals = [];
+                const dispIsDisc = item.potency_display && _DISC_POTENCY_DISP_RE.test(item.potency_display);
+                if (schema.hasContinuousPotency) {
+                    if (!dispIsDisc && typeof item.potency_score === 'number' && !isNaN(item.potency_score)) {
+                        pVals.push(item.potency_score);
+                    }
+                } else if (item.props) {
+                    for (const pk of schema.pScaleCols) {
+                        if (typeof item.props[pk] === 'number' && !isNaN(item.props[pk])) pVals.push(item.props[pk]);
+                    }
+                }
+                if (rangeInfo || numInfo) {
+                    if (op === '!=') return pVals.length > 0 && pVals.every(v => _matchNumOrRange(v, '!=', numInfo, rangeInfo, rhsTrim));
+                    return pVals.some(v => _matchNumOrRange(v, op, numInfo, rangeInfo, rhsTrim));
+                }
+                const disp = String(item.potency_display ?? '').toLowerCase();
+                const ok = _textMatchesToken(disp, rhsLower, Boolean(rhsQuoted));
+                return op === '!=' ? !ok : ok;
+            }
+
+            let cols = spec.cols || [];
+            if (spec.kind === 'assay') {
+                if (rangeInfo || numInfo) {
+                    if (cols.length === 0 && spec.pFallbackCols && spec.pFallbackCols.length > 0) {
+                        cols = spec.pFallbackCols;
+                    }
+                } else {
+                    cols = Array.from(new Set([...cols, ...(spec.pFallbackCols || []), ...(spec.textCols || [])]));
+                }
+            } else if (spec.kind === 'cols' && (rangeInfo || numInfo) && !hasExplicitUnit && !spec.wantsConc && !spec.wantsPScale && !spec.fieldHasUnit) {
+                const isTruePCol = (c) => schema.pScaleCols.has(c) && !schema.concAsPCols.has(c);
+                const isConcSemCol = (c) => schema.concCols.has(c) || schema.concAsPCols.has(c);
+                if (cols.some(isTruePCol) && cols.some(isConcSemCol)) {
+                    const preferConc = Boolean(_ACTIVE_COL_HINT && cols.includes(_ACTIVE_COL_HINT) && isConcSemCol(_ACTIVE_COL_HINT));
+                    cols = cols.filter(preferConc ? isConcSemCol : isTruePCol);
+                }
+            }
+            const boolLit = _parseBoolLiteral(rhsTrim);
+            if (boolLit !== null && spec.boolCols && spec.boolCols.length > 0) {
+                cols = spec.boolCols;
+            }
+
+            const evalColNum = (col, effOp) => {
+                if (schema.tierCols.has(col)) return null;
+                const resolveColFactorNm = () => {
+                    const uCol = schema.colCompanionUnits.get(col);
+                    if (uCol && _hasOwnMetaVal(item.meta, uCol)) {
+                        const cu = _normConcUnitJs(item.meta[uCol]);
+                        if (cu !== null) return _CONC_FACTOR_NM[cu];
+                        return (hasExplicitUnit || schema.molarCompanionCols.has(col)) ? null : 1;
+                    }
+                    return schema.concColFactorNm.get(col) || 1;
+                };
+                const useConcOnP = spec.unitType === 'conc' && (hasExplicitUnit || !spec.wantsPScale) && (
+                    schema.concAsPCols.has(col) || (
+                        schema.pScaleCols.has(col) && (
+                            spec.kind === 'assay' ||
+                            Boolean(spec.wantsConc || spec.fieldHasUnit || hasExplicitUnit)
+                        )
+                    )
+                );
+                if (_hasOwn(item.meta, col) && item.meta[col] !== undefined && item.meta[col] !== null) {
+                    const cens = _parseCensoredCellJs(item.meta[col]);
+                    if (cens) {
+                        const cOpRaw = cens.op;
+                        let isUpper = (cOpRaw === '<' || cOpRaw === '<=' || cOpRaw === '≤');
+                        const cStrict = (cOpRaw === '<' || cOpRaw === '>');
+                        const rawBound = cens.bound;
+                        let boundScaled = rawBound;
+                        if (cens.concUnit !== null) {
+                            const boundNm = rawBound * _CONC_FACTOR_NM[cens.concUnit];
+                            if (spec.unitType === 'conc' && (useConcOnP || schema.concCols.has(col))) {
+                                if (hasExplicitUnit || !spec.fieldHasUnit) {
+                                    boundScaled = boundNm;
+                                } else {
+                                    const cf = resolveColFactorNm();
+                                    if (cf === null) return null;
+                                    boundScaled = boundNm / cf;
+                                }
+                            } else if (schema.pScaleCols.has(col)) {
+                                if (boundNm <= 0) return false;
+                                boundScaled = 9 - Math.log10(boundNm);
+                                isUpper = !isUpper;
+                            }
+                        } else if (useConcOnP && !schema.concAsPCols.has(col)) {
+                            boundScaled = Math.pow(10, 9 - rawBound);
+                            isUpper = !isUpper;
+                        } else if (spec.unitType === 'conc' && schema.concCols.has(col)) {
+                            const cf = resolveColFactorNm();
+                            if (cf === null) return null;
+                            if (hasExplicitUnit || !spec.fieldHasUnit) {
+                                boundScaled = rawBound * cf;
+                            }
+                        }
+                        return _evalCensoredInterval(isUpper, cStrict, boundScaled, effOp, numInfo, rangeInfo);
+                    }
+                }
+                const nv = getCompoundValue(item, col);
+                if (nv === null || isNaN(nv)) return null;
+                if (useConcOnP) {
+                    return _evalConcOnPScale(nv, effOp, numInfo, rangeInfo);
+                }
+                let scaledVal = nv;
+                if (spec.unitType === 'conc' && schema.concCols.has(col)) {
+                    const cf = resolveColFactorNm();
+                    if (cf === null) return null;
+                    if (hasExplicitUnit || !spec.fieldHasUnit) {
+                        scaledVal = nv * cf;
+                    }
+                }
+                return _matchNumOrRange(scaledVal, effOp, numInfo, rangeInfo, rhsTrim);
+            };
+
+            const evalColPositive = (col, effOp) => {
+                if (boolLit !== null && schema.boolTagsByCol.has(col)) {
+                    const mv = _hasOwn(item.meta, col) ? item.meta[col] : undefined;
+                    if (mv === null || mv === undefined || mv === '') return false;
+                    return /^(?:true|1|yes)$/i.test(String(mv).trim()) === boolLit;
+                }
+                if (rangeInfo) {
+                    return evalColNum(col, effOp) === true;
+                }
+                if (numInfo !== null && (isIneqOp || (!schema.tierCols.has(col) && ((_hasOwn(item.props, col) && item.props[col] !== undefined) || schema.censoredMetaSeen.has(col))))) {
+                    const res = evalColNum(col, effOp);
+                    if (res !== null) return res;
+                    if (isIneqOp) return false;
+                }
+                if (isIneqOp) return false;
+                const mv = _hasOwn(item.meta, col) ? item.meta[col] : undefined;
+                if (mv === null || mv === undefined || mv === '') return false;
+                const rawMv = String(mv).trim();
+                if (schema.tierCols.has(col) && /^[a-f]$/i.test(rhsTrim)) {
+                    const mTier = rawMv.match(_DISC_TIER_CELL_RE);
+                    return Boolean(mTier && mTier[1].toLowerCase() === rhsLower);
+                }
+                const sv = rawMv.toLowerCase();
+                const fv = _formatMetaVal(mv, col).toLowerCase();
+                if (effOp === '=' || effOp === '==') return sv === rhsLower || fv === rhsLower;
+                return _textMatchesToken(sv, rhsLower, Boolean(rhsQuoted)) || _textMatchesToken(fv, rhsLower, Boolean(rhsQuoted));
+            };
+
+            if (spec.kind === 'assay' && cols.length === 0) {
+                const disp = String(item.potency_display ?? '');
+                const dispNorm = _normalizePotencyColTokensJs(disp.toLowerCase());
+                const baseAssay = spec.assayType.replace(/^p/, '');
+                const hasAssayTok = new RegExp(`(?:^|[^a-z0-9])p?${baseAssay}(?:[^a-z0-9]|$)`, 'i').test(dispNorm);
+                if (disp && !_DISC_POTENCY_DISP_RE.test(disp) && hasAssayTok) {
+                    if (rangeInfo || numInfo) {
+                        return spec.unitType === 'conc'
+                            ? _evalConcOnPScale(item.potency_score, op, numInfo, rangeInfo)
+                            : _matchNumOrRange(item.potency_score, op, numInfo, rangeInfo, rhsTrim);
+                    }
+                }
+                return false;
+            }
+
+            if (op === '!=') {
+                if (boolLit !== null && cols.some(c => schema.boolTagsByCol.has(c))) {
+                    return cols.some(col => {
+                        if (!schema.boolTagsByCol.has(col)) return false;
+                        const mv = _hasOwn(item.meta, col) ? item.meta[col] : undefined;
+                        if (mv === null || mv === undefined || mv === '') return false;
+                        return /^(?:true|1|yes)$/i.test(String(mv).trim()) !== boolLit;
+                    });
+                }
+                if (rangeInfo || numInfo) {
+                    const evals = cols.filter(c => !schema.tierCols.has(c)).map(c => evalColNum(c, '!=')).filter(r => r !== null);
+                    if (evals.length > 0) return evals.every(Boolean);
+                }
+                return !cols.some(col => evalColPositive(col, '='));
+            }
+            return cols.some(col => evalColPositive(col, op));
+        }
+
+        function _badgeWordMatch(word, queryLower) {
+            if (queryLower === word) return true;
+            return queryLower.length >= 4 && word.startsWith(queryLower);
+        }
+
+        function _textMatchesToken(haystackLower, queryLower, wholeQuoted) {
+            if (!haystackLower) return false;
+            if (wholeQuoted || queryLower.length >= 3) return haystackLower.includes(queryLower);
+            const esc = queryLower.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const isDigitQuery = /^\d/.test(queryLower);
+            const lead = isDigitQuery ? '(?:^|[^a-z0-9.]|(?:^|\\D)\\.)' : '(?:^|[^a-z0-9])';
+            const trail = isDigitQuery ? '(?:$|[^a-z0-9.]|\\.(?!\\d))' : '(?:$|[^a-z0-9])';
+            const pat = queryLower.length === 1
+                ? `${lead}${esc}${trail}`
+                : `${lead}${esc}`;
+            return new RegExp(pat).test(haystackLower);
+        }
+
+        function _matchesUnscopedToken(item, clause, schema) {
+            const { raw, lower, wholeQuoted } = clause;
+            if (!raw) return true;
+
+            if (!wholeQuoted && (raw === 'Cl' || raw === 'Br')) {
+                if (String(item.smiles ?? '').includes(raw)) return true;
+                if (item.meta) {
+                    for (const fk of Object.keys(item.meta)) {
+                        if (_isFormulaColKey(fk) && String(item.meta[fk] ?? '').includes(raw)) return true;
+                    }
+                }
+                return false;
+            }
+
+            const idLow = String(item.id ?? '').toLowerCase();
+            if ((wholeQuoted || lower.length >= 2) ? idLow.includes(lower) : _textMatchesToken(idLow, lower, false)) return true;
+
+            const smi = String(item.smiles ?? '');
+            if (smi) {
+                if (/[A-Z]/.test(raw)) {
+                    if (raw.length === 1) {
+                        const esc = raw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                        if (new RegExp(esc + '(?![a-z])').test(smi)) return true;
+                    } else if (smi.includes(raw)) {
+                        return true;
+                    }
+                } else if ((!/^[+-]?\d+(?:\.\d+)?$/.test(raw) && /[0-9=#@\[\]()\/\\+-]/.test(raw)) || (raw.length >= 3 && /^[cnospb]+$/.test(raw))) {
+                    if (smi.includes(raw)) return true;
+                }
+            }
+
+            if (item.potency_display && (wholeQuoted || (!/^\d+$/.test(raw) && (raw.length > 1 || raw === lower)))) {
+                if (_textMatchesToken(String(item.potency_display).toLowerCase(), lower, wholeQuoted)) return true;
+            }
+
+            if (item.ro5_violations === 0) {
+                if (wholeQuoted ? 'ro5 pass'.includes(lower) : (lower === 'ro5 pass' || lower === 'ro5' || _badgeWordMatch('pass', lower))) {
+                    return true;
+                }
+            } else if (item.ro5_violations !== null && item.ro5_violations !== undefined && item.ro5_violations > 0) {
+                const ro5Badge = `ro5: ${item.ro5_violations} viol`;
+                if (wholeQuoted ? ro5Badge.includes(lower) : (ro5Badge === lower || _badgeWordMatch('viol', lower))) {
+                    return true;
+                }
+            }
+
+            if (item.pains) {
+                const painsRaw = String(item.pains).toLowerCase();
+                const isClean = painsRaw.includes('clean');
+                if (isClean) {
+                    if (wholeQuoted ? 'pains clean'.includes(lower) : (lower === 'pains clean' || _badgeWordMatch('clean', lower))) {
+                        return true;
+                    }
+                } else {
+                    if (((wholeQuoted || !/^\d+$/.test(raw)) && _textMatchesToken(painsRaw, lower, wholeQuoted)) || lower === 'pains alert' || _badgeWordMatch('pains', lower) || _badgeWordMatch('alert', lower)) {
+                        return true;
+                    }
+                }
+            }
+            if (wholeQuoted && item.cns_mpo !== null && item.cns_mpo !== undefined && !isNaN(item.cns_mpo) && item.cns_mpo >= 0) {
+                if (`mpo: ${item.cns_mpo}`.includes(lower)) return true;
+            }
+
+            for (const [col, tag] of schema.boolTagsByCol.entries()) {
+                const mv = _hasOwn(item.meta, col) ? item.meta[col] : undefined;
+                if (mv !== null && mv !== undefined && /^(?:true|1|yes)$/i.test(String(mv).trim())) {
+                    const tagSpaced = tag.replace(/_/g, ' ');
+                    if (tag === lower || tagSpaced === lower || (lower.length >= 4 && (tag.includes(lower) || tagSpaced.includes(lower)))) {
+                        return true;
+                    }
+                }
+            }
+
+            if (item.meta) {
+                const allowInchikey = raw.length >= 6 && _INCHIKEY_QUERY_RE.test(raw);
+                const anonCovered = _areAnonColsCovered(item.meta);
+                const anonColIdxMatch = /^col[\s_]+(\d+)$/i.exec(lower);
+                for (const k of Object.keys(item.meta)) {
+                    if (_UNSCOPED_META_SKIP.has(k) || _isSmilesColKey(k) || schema.boolTagsByCol.has(k)) continue;
+                    const anonKeyMatch = _ANON_PATENT_COL_RE.exec(k);
+                    if (anonKeyMatch) {
+                        if (!_isVisibleMetaKey(item.meta, k, _isModalSkipKey, anonCovered)) continue;
+                        if (anonColIdxMatch && anonKeyMatch[1] === anonColIdxMatch[1]) return true;
+                    }
+                    if (_isInchikeyColKey(k)) {
+                        if (allowInchikey && String(item.meta[k] ?? '').toLowerCase().includes(lower)) return true;
+                        continue;
+                    }
+                    if (_isFormulaColKey(k)) {
+                        if (/[A-Z]/.test(raw) && raw.length >= 2 && String(item.meta[k] ?? '').includes(raw)) return true;
+                        continue;
+                    }
+                    const mv = item.meta[k];
+                    if (mv === null || mv === undefined || mv === '') continue;
+                    const sv = String(mv).trim();
+                    if (!sv) continue;
+                    const svLow = sv.toLowerCase();
+                    if (svLow === 'true' || svLow === 'false') continue;
+                    if (k === 'PAINS_Status' && (svLow === 'clean' || (!wholeQuoted && /^\d+$/.test(raw)))) continue;
+                    if (schema.numericOnlyCols.has(k)) {
+                        if (wholeQuoted || lower.length >= 3) {
+                            const fmtLow = _formatMetaVal(mv, k).toLowerCase();
+                            if (svLow === lower || fmtLow === lower) {
+                                return true;
+                            }
+                            if (_PLAIN_NUM_RE.test(lower) && !/^[+-]?0{2,}$/.test(lower) && _PLAIN_NUM_RE.test(svLow) && Number(svLow) === Number(lower)) {
+                                return true;
+                            }
+                            if (wholeQuoted || !_PLAIN_NUM_RE.test(lower)) {
+                                const entryLow = _formatMetaEntryVal(item.meta, k).toLowerCase();
+                                if (entryLow !== fmtLow && _textMatchesToken(entryLow, lower, wholeQuoted)) {
+                                    return true;
+                                }
+                            }
+                        }
+                        continue;
+                    }
+                    if (!wholeQuoted && raw.length === 1 && /[A-Z]/.test(raw)) continue;
+                    if (
+                        _textMatchesToken(svLow, lower, wholeQuoted) ||
+                        _textMatchesToken(_formatMetaVal(mv, k).toLowerCase(), lower, wholeQuoted) ||
+                        _textMatchesToken(_formatMetaEntryVal(item.meta, k).toLowerCase(), lower, wholeQuoted)
+                    ) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function _evalQueryBranches(item, branches, schema) {
+            if (branches.length === 0) return true;
+            return branches.some(clauses => clauses.every(clause => {
+                const matched = clause.type === 'field'
+                    ? _evalFieldClause(item, clause, schema)
+                    : _matchesUnscopedToken(item, clause, schema);
+                return clause.negate ? !matched : matched;
+            }));
+        }
+
+        function filterGrid() {
+            const searchEl = document.getElementById("searchInput");
+            const rawQuery = searchEl ? searchEl.value.trim() : "";
+            if (!rawQuery) {
+                currentData = [...rawData];
+            } else {
+                const schema = _getSchemaIndex();
+                const branches = _parseQueryBranches(rawQuery, schema);
+                currentData = branches.length === 0
+                    ? [...rawData]
+                    : rawData.filter(item => _evalQueryBranches(item, branches, schema));
+            }
+            sortGrid(true);
+        }
+
+        function _cmpNum(va, vb, asc = true) {
+            const na = (va === null || va === undefined || isNaN(va));
+            const nb = (vb === null || vb === undefined || isNaN(vb));
+            if (na && nb) return 0;
+            if (na) return 1;
+            if (nb) return -1;
+            return asc ? (va - vb) : (vb - va);
+        }
+
+        const _SORT_SPECS = Object.assign(Object.create(null), {
+            potency_desc: ['potency_score', false],
+            potency_asc: ['potency_score', true],
+            mw_asc: ['mw', true],
+            mw_desc: ['mw', false],
+            clogp_asc: ['clogp', true],
+            clogp_desc: ['clogp', false],
+            cns_mpo_desc: ['cns_mpo', false],
+            qed_desc: ['qed', false],
+            tpsa_asc: ['tpsa', true],
+        });
+
+        function sortGrid(doRender = true) {
+            const sortEl = document.getElementById("sortSelect");
+            const sortMode = sortEl ? sortEl.value : "default";
+            const spec = _SORT_SPECS[sortMode];
+            if (sortMode === "default") {
+                currentData.sort((a, b) => _cmpNum(a.idx, b.idx, true));
+            } else if (spec) {
+                currentData.sort((a, b) => _cmpNum(a[spec[0]], b[spec[0]], spec[1]) || (a.idx - b.idx));
+            }
+            if (doRender) {
+                if (currentView === 'grid') renderCards(currentData);
+                else renderScatterPlot(currentData);
+            }
+        }
+
+        function exportFilteredCSV() {
+            if (!currentData || currentData.length === 0) {
+                alert("No compounds to export.");
+                return;
+            }
+            const headers = ["ID", "SMILES", "Potency", "MW", "cLogP", "TPSA", "HBD", "HBA", "RotB", "Fsp3", "QED", "CNS_MPO", "Ro5_Violations", "PAINS_Status"];
+            const rows = [headers.join(",")];
+            currentData.forEach(d => {
+                const vals = [
+                    `"${d.id.replace(/"/g, '""')}"`,
+                    `"${d.smiles.replace(/"/g, '""')}"`,
+                    `"${(d.potency_display || '').replace(/"/g, '""')}"`,
+                    d.mw ?? '',
+                    d.clogp ?? '',
+                    d.tpsa ?? '',
+                    d.hbd ?? '',
+                    d.hba ?? '',
+                    d.rotb ?? '',
+                    d.fsp3 ?? '',
+                    d.qed ?? '',
+                    d.cns_mpo ?? '',
+                    d.ro5_violations ?? '',
+                    `"${(d.pains || '').replace(/"/g, '""')}"`
+                ];
+                rows.push(vals.join(","));
+            });
+            const blob = new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "compounds_export.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showCopyToast("Exported filtered CSV file!");
+        }
+
+        // Initial Render (Decompress lossless gzipped JSON payload via non-blocking pipeThrough)
+        (async function initPayload() {
+            try {
+                const b64 = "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";
+                const binStr = atob(b64);
+                const bytes = new Uint8Array(binStr.length);
+                for (let i = 0; i < binStr.length; i++) {
+                    bytes[i] = binStr.charCodeAt(i);
+                }
+                const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+                const jsonText = await new Response(stream).text();
+                rawData = JSON.parse(jsonText);
+                filterGrid();
+            } catch (err) {
+                console.error("Failed to initialize compound payload:", err);
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+ID,SMILES,CNS_MPO,Ro5_Violations,Ro3_Pass,Veber_Pass,PAINS_Status,Brenk_Status,NIH_Status
+XEVINAPANT_CHEMBL2158051,CN[C@@H](C)C(=O)N[C@H]1CN(C(=O)CC(C)C)CC[C@H]2CC[C@@H](C(=O)NC(c3ccccc3)c3ccccc3)N2C1=O,2.72,1,False,True,Clean,Clean,Clean
+SITRAVATINIB_CHEMBL3989926,COCCNCc1ccc(-c2cc3nccc(Oc4ccc(NC(=O)C5(C(=O)Nc6ccc(F)cc6)CC5)cc4F)c3s2)nc1,0.6,2,False,False,Clean,"Aliphatic_long_chain, beta-keto/anhydride",Clean
+BRIMARAFENIB_CHEMBL5800160,O=C1CCc2c(Oc3ccc4c(c3)[C@H]3[C@H](NC(=O)Nc5cc(F)c(F)cc5F)[C@H]3O4)ccnc2N1,2.29,0,False,True,Clean,halogenated_ring_1,Clean
+AZENOSERTIB_CHEMBL5095036,C=CCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)cc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,3.17,1,False,True,anil_di_alk_A(478),isolated_alkene,Clean

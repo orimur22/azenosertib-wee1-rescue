@@ -1,0 +1,8 @@
+ID,SMILES,Design_Rationale,MW,cLogP,TPSA,HBD,HBA,RotB,Fsp3,HeavyAtoms,Rings,AromaticRings,AliphaticRings,MaxRingSize,is_macrocycle,QED,SA_Score,CNS_MPO,PAINS_Status,Brenk_Status,Ro5_Violations
+AZ-01_Et_PipC,CCn1c(=O)c2cnc(Nc3ccc(C4CCN(C)CC4)cc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-ethyl removes isolated_alkene; C-linked piperidine removes aniline N,513.646,4.09,101.1,2,7,6,0.448,38,6,4,2,6,False,0.4004,3.72,2.83,Clean,Clean,1
+AZ-02_Et_AzaPip,CCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-ethyl + aza-pyridine deactivates p-aminoaniline,515.622,2.43,117.2,2,9,6,0.444,38,6,4,2,6,False,0.3992,3.77,2.84,Clean,Clean,1
+AZ-03_Me_AzaPip,Cn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-methyl + aza-pyridine (drops MW <= 500 and clears both alerts),501.595,1.95,117.2,2,9,5,0.423,37,6,4,2,6,False,0.4231,3.75,2.84,Clean,Clean,1
+AZ-05_cPr_AzaPip,O=c1c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n(-c2ccc3c(n2)[C@@](O)(CC)CC3)n1C1CC1,N-cyclopropyl steric/electronic alkene replacement + aza-pyridine,527.633,2.75,117.2,2,9,6,0.464,39,7,4,3,6,False,0.3903,3.81,2.84,Clean,Clean,1
+AZ-06_Me_PipC,Cn1c(=O)c2cnc(Nc3ccc(C4CCN(C)CC4)cc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-methyl + C-linked piperidine (MW <= 500 + no aniline N),499.619,3.61,101.1,2,7,5,0.429,37,6,4,2,6,False,0.4326,3.69,3.08,Clean,Clean,0
+AZ-07_FET_AzaPip,FCCn1c(=O)c2cnc(Nc3ccc(N4CCN(C)CC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-2-fluoroethyl metabolic block + aza-pyridine,533.612,2.38,117.2,2,9,7,0.444,39,6,4,2,6,False,0.3693,3.88,2.84,Clean,Clean,1
+AZ-08_Et_MorphAza,CCn1c(=O)c2cnc(Nc3ccc(N4CCOCC4)nc3)nc2n1-c1ccc2c(n1)[C@@](O)(CC)CC2,N-ethyl + morpholino-pyridine (clears alerts + reduces basicity),502.579,2.52,123.2,2,9,6,0.423,37,6,4,2,6,False,0.4093,3.77,3.24,Clean,Clean,1

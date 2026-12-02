@@ -1,0 +1,3 @@
+*.pdb.gz
+*.cif.gz
+__pycache__/
